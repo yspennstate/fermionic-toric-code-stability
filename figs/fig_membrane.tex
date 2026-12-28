@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\draw[gray!45] (-0.5,-0.5) grid (7.5,5.5);
+\foreach \y in {2,3,4,5}{\draw[gray,line width=3pt,opacity=0.65] (\y-0.0,2)--(\y,3);}
+\draw[red!75!black,thick,densely dotted] (1.5,2.5)--(5.5,2.5);
+\fill[red!80!black] (1.5,2.5) circle (4.5pt) (5.5,2.5) circle (4.5pt);
+\draw[blue!75!black,line width=1.6pt] (0,1)--(3,1)--(3,4)--(0,4)--cycle;
+\node[font=\small] at (1.0,4.45) {sign $-1$};
+\draw[blue!75!black,line width=1.6pt,dashed] (6,3) rectangle (7,5);
+\node[font=\small] at (6.4,5.9) {sign $+1$};
+\end{scope}
+\begin{scope}[xshift=10.5cm]
+\draw[gray!45] (-0.5,-0.5) grid (7.5,5.5);
+\draw[blue!75!black,line width=1.6pt] (1,1)--(1,3)--(4,3)--(4,4)--(6,4);
+\fill (1,1) circle (4.5pt) node[below right,font=\small] {$v_0$} (6,4) circle (4.5pt) node[above right,font=\small] {$v$};
+\node[font=\small,above] at (2.6,3.05) {$S_\gamma$};
+\end{scope}
+\end{tikzpicture}

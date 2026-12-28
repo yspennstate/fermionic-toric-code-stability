@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.72\textwidth,height=0.42\textwidth,ymode=log,xlabel={number of layers},ylabel={density of the flux},xtick={0,...,8},legend pos=outer north east,tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,fill=none},legend cell align=left]
+\addplot[blue!75!black,mark=*,mark size=1.6pt,thick] coordinates {(0,0.0388997) (1,0.0331151) (2,0.0281588) (3,0.023206) (4,0.0195204) (5,0.0146087) (6,0.0110593) (7,0.00750868) (8,0.00518302)};
+\addlegendentry{$p=0.01$, $A=4$}
+\addplot[red!80!black,mark=square*,mark size=1.6pt,thick] coordinates {(0,0.0390504) (1,0.0261236) (2,0.0204174) (3,0.0145628) (4,0.0121805) (5,0.0063778) (6,0.00388214) (7,0.0014347) (8,0.000391831)};
+\addlegendentry{$p=0.01$, $A=6$}
+\addplot[green!45!black,mark=triangle*,mark size=1.6pt,thick] coordinates {(0,0.0384416) (1,0.0210708) (2,0.0157094) (3,0.0103504) (4,0.00881318) (5,0.00373384) (6,0.00207248) (7,0.000454524) (8,2.41127e-05)};
+\addlegendentry{$p=0.01$, $A=8$}
+\addplot[orange!90!black,mark=diamond*,mark size=1.6pt,thick] coordinates {(0,0.110078) (1,0.0698085) (2,0.0551179) (3,0.0401958) (4,0.0337842) (5,0.0190695) (6,0.0130353) (7,0.00670091) (8,0.00418596)};
+\addlegendentry{$p=0.03$, $A=8$}
+\addplot[violet,mark=o,mark size=1.6pt,thick] coordinates {(0,0.109584) (1,0.0518277) (2,0.0385465) (3,0.0251001) (4,0.0217496) (5,0.00799455) (6,0.00467062) (7,0.00129485) (8,0.000282118)};
+\addlegendentry{$p=0.03$, $A=12$}
+\end{axis}
+\end{tikzpicture}

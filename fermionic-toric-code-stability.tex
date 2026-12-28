@@ -1,0 +1,1088 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable,array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{patterns,arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink,nosort]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Hist}{\mathfrak H}
+\newcommand{\Good}{\mathsf G}
+\newcommand{\Flat}{\mathsf F}
+\newcommand{\Clean}{\mathcal C}
+\newcommand{\SR}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wind}{\omega}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\ }
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip20\p@\relax\bfseries\Large\@title\end{center}}
+\makeatother
+\title[Stability of the fermionic toric code at positive temperature]{Long-range entanglement of the fermionic toric code at positive temperature is stable under perturbations}
+\author{Yitzchak Shmalo}
+\date{28 December 2026}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{Primary 82B10; Secondary 81P40, 81P73, 82B26}
+\keywords{Fermionic toric code, thermal states, long-range entanglement, Peierls argument, topological order}
+
+\hypersetup{pdftitle={Long-range entanglement of the fermionic toric code at positive temperature is stable under perturbations},pdfauthor={Yitzchak Shmalo}}
+
+\pagestyle{plain}
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi
+\begin{document}
+
+\begin{abstract}
+The three-dimensional fermionic toric code is a system of qubits whose thermal states at low positive temperature are far from every mixture of states prepared by shallow circuits. We prove that this long-range entanglement survives every weak local perturbation of the Hamiltonian, with a threshold that does not depend on the temperature. On a lattice of side $L$, the trace distance to mixtures of states of light cone at most $L^{3/4}$ is $1-O(\exp(-cL^{3/4}))$, and it stays positive for light cones up to a small multiple of $L$. The main step is a Peierls bound for the excitations of the perturbed codes. It compares partition functions with frozen excitations and uses H\"older's inequality in imaginary time. The bound also shows that, for inverse temperatures up to a constant times $L$, the bosonic and the fermionic toric code in three dimensions keep three classical bits for a time exponential in $L$ under every local Lindblad dynamics that leaves the thermal state invariant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sub:question}
+Topological order in two dimensions is a property of ground states. At any positive temperature the point excitations of Kitaev's toric code \cite{Kitaev} have a positive density, and the thermal state can be prepared from a product state by a shallow circuit \cite{Hastings}. In four dimensions there is a toric code whose excitations are all closed loops, and its thermal states at low temperature stay long-range entangled \cite{Hastings,DKLP}. Zhou, Cheng, Rakovszky, von Keyserlingk and Ellison \cite{ZCRKE} found a three-dimensional system with this property. In their model, the \emph{fermionic toric code}, the flux excitations are loops, while the charges are points and are present in the thermal state at every positive temperature. The charges are fermions, and their exchange statistics force long-range entanglement as soon as the flux loops are small. They ask whether this entanglement is stable when the Hamiltonian is perturbed. We prove that it is.
+
+\subsection{The model}\label{sub:model}
+\phantomsection\label{nt:edges}Let $\mathcal E$ be the set of the $3L^3$ edges of the cubic lattice $(\Z/L\Z)^3$, with a qubit on each edge. We write $X_e$ and $Z_e$ for the Pauli matrices at $e$. Two edges are \emph{adjacent} if they have exactly one vertex in common. For every pair of adjacent edges we choose one of the two, and we let $F(e)$ be the set of the edges $f$ adjacent to $e$ for which $f$ was chosen in the pair $\{e,f\}$. So for adjacent edges exactly one of $f\in F(e)$ and $e\in F(f)$ holds. \phantomsection\label{nt:Se}Let
+\begin{equation}\label{eq:Se}
+S_e=Z_e\prod_{f\in F(e)}X_f .
+\end{equation}
+These operators square to $1$, and $S_e$ and $S_f$ anticommute if $e$ and $f$ are adjacent and commute otherwise. They move the charges. \phantomsection\label{nt:AB}For a vertex $v$ and a plaquette $p$ with edges $e_1,e_2,e_3,e_4$ in cyclic order let
+\begin{equation}\label{eq:AB}
+A_v=\prod_{e\ni v}X_e,\qquad B_p=S_{e_1}S_{e_2}S_{e_3}S_{e_4}.
+\end{equation}
+All $A_v$ and $B_p$ commute (\cref{sec:codes}). \phantomsection\label{nt:H0}The unperturbed Hamiltonian is
+\begin{equation}\label{eq:H0}
+H_0=\sum_vJ_v\frac{1-A_v}2+\sum_pJ_p\frac{1-B_p}2,\qquad J_v,J_p\ge1 .
+\end{equation}
+The model of \cite{ZCRKE} has equal couplings and one particular choice of the sets $F(e)$, up to multiplication of the $S_e$ by star operators (\cref{rem:zhou}). If all $F(e)$ are empty then $S_e=Z_e$ and \eqref{eq:H0} is the usual, \emph{bosonic} toric code in three dimensions. An eigenvalue $-1$ of $A_v$ is called a charge at $v$, and an eigenvalue $-1$ of $B_p$ a flux through $p$. We call the operators $A_v$ and $B_p$ \emph{checks}.
+
+\phantomsection\label{nt:V}The perturbation is a sum of Pauli strings
+\begin{equation}\label{eq:V}
+V=\sum_Pv_PP,\qquad v_P\in\R,\qquad \eps(V)=\sup_{e\in\mathcal E}\ \sum_{P:\,e\in\supp P}\abs{v_P},
+\end{equation}
+where $P$ runs over the products of Pauli matrices that are different from $1$ and act on the edges of some cube with $r+1$ vertices on each side. We say that $V$ has \emph{range} $r$ and strength $\eps(V)$. Every self-adjoint sum of terms on such cubes has this form up to a constant. \phantomsection\label{nt:rho}We study
+\begin{equation}\label{eq:rho}
+H=H_0+V,\qquad \rho_\beta=\frac{e^{-\beta H}}{\Tr e^{-\beta H}}\quad(0<\beta<\infty),
+\end{equation}
+and let $\rho_\infty=\lim_{\beta\to\infty}\rho_\beta$, which is the normalized projection on the ground states of $H$. The perturbation may break every symmetry of $H_0$, and it need not commute with any check. \phantomsection\label{nt:Jstar}We put $J_*=\min_vJ_v$.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_checks.tex}
+\caption{The operators of the fermionic toric code. (a) The star $A_v$. (b) The string operator $S_e$ on a blue edge $e$ and one choice of the set $F(e)$, in red. (c) A plaquette. The product of the $S_e$ over its edges acts with $Z$ on the four edges and with $X$ on edges near them. (d) Two strings with a common end anticommute.}
+\label{fig:checks}
+\end{figure}
+
+\subsection{States of bounded light cone}\label{sub:states}
+We compare $\rho_\beta$ with states that are prepared locally, with any number of additional degrees of freedom. \phantomsection\label{nt:box}A \emph{box} $B$ is a product of three arcs in $(\Z/L\Z)^3$, $B^{+k}$ is the set of vertices at distance at most $k$ from $B$ in the maximum norm, and $\mathcal E(B)$ is the set of the edges with both ends in $B$. \phantomsection\label{nt:SR}Attach to each edge $e$ a finite-dimensional space $\C^{d_e}$. Let $\Omega_e$ be a unit vector in $\C^2\otimes\C^{d_e}$ and $\Omega=\bigotimes_e\Omega_e$. A unitary operator $U$ on $\bigotimes_e(\C^2\otimes\C^{d_e})$ has \emph{light cone} $\ell$ if for every box $B$ and every operator $O$ on the edges of $\mathcal E(B)$ the operator $U^*OU$ acts on the edges of $\mathcal E(B^{+\ell})$. We let $\SR_\ell$ be the closed convex hull of the states of the qubits that arise from vectors $U\Omega$ by tracing out the spaces $\C^{d_e}$, for all choices of $d_e$ and $\Omega_e$ and all $U$ with light cone $\ell$. A circuit of depth $D$ with gates on boxes with $k+1$ vertices on each side has light cone $kD$, so $\SR_{kD}$ contains all mixtures of states prepared by such circuits.
+
+\subsection{Results}\label{sub:results}
+For states $\rho$ and $\sigma$ let $D(\rho,\sigma)=\frac12\norm{\rho-\sigma}_1$. The constants below depend on the range $r$ and, where we say so, on $J_*$. They do not depend on $L$, on $\beta$, on the couplings or on the terms of $V$.
+
+\begin{theorem}\label{thm:main}
+Consider the fermionic toric code. For every $r$ there are $\beta_0<\infty$ and $\eps_0>0$, and for every $J_*$ there are positive constants $c$, $c_1$, $C$ and $L_0$, with the following property. Let $V$ have range $r$ and strength $\eps(V)\le\eps_0$, let $L\ge L_0$ and $\beta_0\le\beta\le\infty$. Then for all $\ell\ge1$ and every $\sigma\in\SR_\ell$
+\begin{equation}\label{eq:main}
+D(\rho_\beta,\sigma)\ \ge\ 1-C\exp\bigl(-c\min\{L^{3/4},(L/\ell)^3\}\bigr),
+\end{equation}
+and $D(\rho_\beta,\sigma)\ge10^{-7}$ if $\ell\le c_1L$.
+\end{theorem}
+
+The number $\eps_0$ is the same for all temperatures below $1/\beta_0$, down to temperature zero (\cref{fig:phase}). If the couplings are bounded, then at a high temperature the thermal state is a mixture of product states \cite{BLMT}, so for $V$ of strength $\eps_0$ the entanglement is lost at some positive temperature.
+
+\Cref{thm:main} rests on a bound for the excitations, which holds for both codes. We divide the lattice into cubes, called cells, whose side depends on $r$ only (\cref{sub:cells}), and we assign each check to a cell. \phantomsection\label{nt:vzero}Fix a vertex $v_0$ with $J_{v_0}=J_*$. A cell is \emph{excited} if one of its checks other than $A_{v_0}$ has the value $-1$. Two cells are adjacent if they touch, and an \emph{excited cluster} is a connected component of the set of the excited cells.
+
+\begin{theorem}\label{thm:peierls}
+Consider the bosonic or the fermionic toric code in three dimensions, and let $\beta_0$, $\eps_0$ and $L_0$ be as in \cref{thm:main}. Let $V$ have range $r$ and strength $\eps(V)\le\eps_0$, let $L\ge L_0$ and $\beta_0\le\beta\le\infty$. Then for every cell $b$ and every $m\ge1$, in the state $\rho_\beta$ the checks satisfy
+\[
+\mathbf P\bigl(b\text{ lies in an excited cluster of at least $m$ cells}\bigr)\le C_*e^{-m},\qquad C_*=2e^{2\beta_0J_*}.
+\]
+\end{theorem}
+
+\phantomsection\label{nt:Cstar}The checks commute, so in every state they have a joint distribution, and $\mathbf P$ refers to it. The clusters contain charges and fluxes.
+
+\phantomsection\label{nt:Lind}The third result concerns a dynamics that has $\rho_\beta$ as a stationary state. The products of the operators $S_e$ along the three coordinate lines through $v_0$ commute with all checks. After multiplication by $i$ in some cases they have the eigenvalues $\pm1$. If all flux loops are small, one can correct these three signs for the loops in a definite way, and this gives projections $\Theta_\tau$, $\tau\in\{1,-1\}^3$, with $\Theta_\tau\Theta_{\tau'}=0$ for $\tau\ne\tau'$ (\cref{sec:memory}).
+
+\begin{theorem}\label{thm:memory}
+Consider the bosonic or the fermionic toric code in three dimensions, \phantomsection\label{nt:beta0}let $r_1\ge1$, and let $\beta_0$ and $\eps_0$ be as in \cref{thm:main}. There are positive constants $c$, $C$ and $L_1$, which depend on $r$, $r_1$ and $J_*$, such that the following holds if $V$ has range $r$ and $\eps(V)\le\eps_0$, $L\ge L_1$ and $\beta_0\le\beta\le cL$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $\abs{\Tr(\rho_\beta\Theta_\tau)-\tfrac18}\le Ce^{-cL}$ for all $\tau$.
+\item Let $e^{t\mathcal L}$ be a semigroup of quantum channels with $\mathcal L(\sigma)=-i[h,\sigma]+\sum_j(L_j\sigma L_j^*-\frac12\{L_j^*L_j,\sigma\})$, where $h=\sum_xh_x$ and each $h_x=h_x^*$ and each $L_j$ acts on the edges of a cube with $r_1+1$ vertices on each side. Suppose that $\mathcal L(\rho_\beta)=0$ and let $\nu=\sum_x\norm{h_x}+\sum_j\norm{L_j}^2$. \phantomsection\label{nt:rhotau}Then the state $\rho^\tau=\rho_\beta^{1/2}\Theta_\tau\rho_\beta^{1/2}/\Tr(\rho_\beta\Theta_\tau)$ satisfies
+\[
+\Tr\bigl(\Theta_\tau\,e^{t\mathcal L}(\rho^\tau)\bigr)\ge1-C(1+\nu t)e^{-cL}\qquad(t\ge0).
+\]
+\end{enumerate}
+\end{theorem}
+
+So a system that starts in $\rho^\tau$ remembers $\tau$ for a time of order $e^{cL}/\nu$, where $\nu$ is at most of order $L^3$ for terms of bounded norm.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_phase.tex}
+\caption{The region of \cref{thm:main,thm:peierls,thm:memory}. It contains a full strip $0\le T\le1/\beta_0$, $\eps(V)\le\eps_0$. A bound that is proved for each fixed temperature with a threshold that tends to $0$ with $T$ covers only the hatched part. At high temperature and for bounded couplings the thermal state is a mixture of product states \cite{BLMT}.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{What was known}\label{sub:known}
+For $V=0$, \cref{thm:main} for circuits of polylogarithmic depth is the theorem of Zhou et al.\ \cite{ZCRKE}. Their proof has two parts. A channel that acts in separate blocks removes the small flux loops of the thermal state, and a state without flux loops is far from all states of small light cone because of the anticommuting strings in \cref{fig:checks}(d). The second part is due to Li, Lee and Yoshida \cite{LLY}. We use both ideas. For completeness, and because we want light cones of order $L$ and additional degrees of freedom of any dimension, we give proofs with explicit constants in \cref{sec:cleaning,sec:flat}.
+
+What was open is the probability of large flux loops when $V\ne0$. For a fixed temperature, an answer was posted by Qian \cite{Qian} in December 2026 in a public collection of problems. It has not appeared in a journal. It gives the stability of the long-range entanglement at each $\beta>\ln10$ for $\eps(V)\le\eps_0(\beta)$ and light cones that are polylogarithmic in $L$, and the bound $\eps_0(\beta)$ decays exponentially in $\beta$. The proof expands $e^{-\beta H}$ in powers of $\beta V$. This cannot work uniformly at low temperature, where $\beta V$ is large. \Cref{thm:main} removes the dependence on $\beta$ and includes the ground states.
+
+For stabilizer codes without point excitations, such as the toric code in four dimensions, perturbed thermal states are now well understood. Yin, Li, Khemani and Rakovszky \cite{YLKR} have a convergent expansion in space and imaginary time, uniformly at low temperature up to $\beta$ polynomial in the size, and deduce stable thermal phases in a strong sense. De Roeck, Lucas and Vandenbosch \cite{DLV} and Liu, Ma and Fang \cite{LMF} have related results on the stability of the quantum memory. The authors of \cite{YLKR} name the three-dimensional toric code and its fermionic version as cases outside their method. They expand around the ground states, and in these models the point excitations proliferate at every positive temperature, so that the thermal states are in a different phase from the ground states. They propose to expand around the unperturbed thermal state instead. For such an expansion we see two difficulties. Point excitations cannot be removed by a local operator, and a closed membrane operator measures the parity of all charges inside it, however far they are from the membrane. For the magnetic part of the three-dimensional toric code there are results on the classical memory by Thorngren \cite{Thorngren} and on equivalence under local channels by Xun, Cao and Watanabe \cite{XCW}. That large loops stay rare under small perturbations is stated without proof in \cite{RGK} for many cases. Slow mixing from bottlenecks in quantum systems was studied in \cite{GKZ,RPBK}.
+
+Low-temperature expansions for quantum perturbations of classical models, uniform in the temperature, go back to Ginibre \cite{Ginibre} and were developed by Borgs, Koteck\'y and Ueltschi \cite{BKU} and by Datta, Fern\'andez and Fr\"ohlich \cite{DFF}. We use the space-time picture of these papers, but no convergent expansion.
+
+\subsection{Idea of the proof}\label{sub:idea}
+Let $R$ be a set of cells. Delete from $V$ all terms that touch $R$, and call the resulting Hamiltonian $K_R$. The checks in $R$ now commute with everything. For a configuration $c$ of excitations in $R$ let $Z_R(c)$ be the trace of $e^{-\beta K_R}$ over the states with the configuration $c$ in $R$. We call it a \emph{frozen partition function}.
+
+Divide the imaginary time interval $[0,\beta]$ into $n$ slabs of a fixed length $T$. To bound the probability that a set of cells is excited at time $0$, we expand only one of the $n$ factors $e^{-TH}$, and only near these cells. Every cell in question is either excited during the whole slab or is touched by $V$. In both cases there is a small factor. The rest of the slab is an operator of the form $\Pi e^{-TK_R}$, where $\Pi$ fixes the configuration $c$ in $R$. By H\"older's inequality for traces with $n$ factors its contribution is at most
+\[
+\Bigl(\frac{Z_R(c)}{\Tr e^{-\beta H}}\Bigr)^{1/n}.
+\]
+So it is enough to have $Z_R(c)\le e^{-\beta\kappa\abs c}\,\Tr e^{-\beta H}$ with some $\kappa>0$. The $n$-th root turns a bound that is exponential in $\beta$ into a bound that is exponential in $T$, and $T$ does not depend on the temperature.
+
+The bound for $Z_R(c)$ comes from a comparison with $Z_R(0)$. We conjugate by a Pauli operator that creates the excitations $c$. This gives the factor $e^{-\beta E(c)}$, and it changes the signs of the terms of $V$ that anticommute with the Pauli operator. In the path expansion of the trace the signs cancel, except in connected pieces of the history that surround an excitation of $c$ or are very large. We expand only these exceptional pieces and bound everything else again by H\"older's inequality and frozen partition functions. The best constant in the inequality therefore satisfies an inequality of the form $F\le\frac14+\frac F2$, unless it equals $1$, and this proves the bound (\cref{prop:static}). Positivity is used only through H\"older's inequality and through Berezin's inequality for the removal of the terms of $V$.
+
+One more point needs care. The number of charges is even, so a single charge in $R$ cannot be created without a second charge outside. We remove the term of $H_0$ at the vertex $v_0$. Then a charge at $v_0$ costs no energy, and any configuration can be completed there. The price for this change is a factor $e^{\beta J_*}$ in the partition function, and after the $n$-th root it is a constant.
+
+\subsection{Organization}\label{sub:org}
+\Cref{sec:codes} collects facts about the two codes. \Cref{sec:frozen} introduces cells and frozen partition functions, \cref{sec:pieces} the expansion into pieces. The main estimate is proved in \cref{sec:static}, and \cref{thm:peierls} in \cref{sec:peierls}. \Cref{sec:cleaning,sec:flat} contain the removal of small loops and the lower bound for states without flux, and end with the proof of \cref{thm:main}. \Cref{thm:memory} is proved in \cref{sec:memory}. \Cref{sec:numerics} has numerical checks and \cref{sec:open} open problems. A table of notation is at the end. \Cref{fig:deps} shows how the main steps depend on each other.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_deps.tex}
+\caption{The main steps of the proofs. An arrow leads from a statement to another one whose proof uses it. Some auxiliary lemmas and the arrows from them are omitted.}
+\label{fig:deps}
+\end{figure}
+
+\section{The two codes}\label{sec:codes}
+
+We assume $L\ge8$. In the bosonic case all sets $F(e)$ are empty. In the fermionic case they are chosen as in \cref{sub:model}.
+
+\subsection{Relations between the checks}\label{sub:relations}
+A star $A_v$ anticommutes with $S_e$ if $v$ is an end of $e$, and commutes with it otherwise, because $S_e$ acts with $Z$ on $e$ only.
+
+In the fermionic case there is a convenient way to find signs. \phantomsection\label{nt:majorana}Let $g_v$, one for each vertex, be operators with $g_v=g_v^*$, $g_v^2=1$ and $g_vg_{v'}=-g_{v'}g_v$ for $v\ne v'$, and for the edge $e$ from $v$ to $v+\hat\mu$, where $\hat\mu$ is a unit vector, let $\hat S_e=i\,g_vg_{v+\hat\mu}$. The operators $\hat S_e$ satisfy the same relations as the $S_e$: they square to $1$, and two of them anticommute if the edges are adjacent and commute otherwise. In a product of operators $S_e$ in which every edge occurs an even number of times we can move equal factors together with these relations only. Hence
+\begin{equation}\label{eq:even}
+\begin{gathered}
+\text{a product of operators $S_e$ in which every edge occurs an even number of}\\
+\text{times is $\pm1$, with the same sign as for the operators $\hat S_e$.}
+\end{gathered}
+\end{equation}
+In the bosonic case the $S_e$ commute and such a product is $1$.
+
+\begin{lemma}\label{lem:relations}
+The operators $A_v$ and $B_p$ are self-adjoint, have square $1$ and commute with each other. $B_p$ depends neither on the first edge nor on the direction of the cyclic order, and it commutes with all $S_e$. The operator $X_e$ commutes with all $A_v$ and with all $B_p$ except the four with $e\subset p$, with which it anticommutes. Moreover
+\begin{equation}\label{eq:relations}
+\prod_vA_v=1,\qquad\prod_{p\subset\partial q}B_p=1\ \text{ for every unit cube $q$},\qquad\prod_{p\subset\Lambda}B_p=1
+\end{equation}
+for every coordinate plane $\Lambda=\{x_i=a\}$.
+\end{lemma}
+
+\begin{proof}
+In the fermionic case each edge of $p$ is adjacent to two of the other three. So $S_{e_1}$ commutes with the product $S_{e_2}S_{e_3}S_{e_4}$, and $B_p$ does not depend on the first edge. Reversing the order of the four factors exchanges the four adjacent pairs once, which gives the sign $(-1)^4=1$. So $B_p$ does not depend on the direction, $B_p^*=B_p$, and $B_p^2=B_pB_p^*=1$. An edge $e$ is adjacent to an even number of edges of $p$: to $2$ if $e\subset p$ or if exactly one end of $e$ is a corner of $p$, and to $0$ if no end is. For $L\ge4$ these are all cases. So $B_p$ commutes with $S_e$, and therefore with all $B_{p'}$. A vertex lies on $0$ or $2$ edges of $p$, so $B_p$ commutes with $A_v$. In the bosonic case all this is clear.
+
+$B_p$ acts with $Z$, up to additional factors $X$, exactly on the four edges of $p$, because $S_e$ acts with $Z$ on $e$ only. This gives the statement on $X_e$. In \eqref{eq:relations}, see \cref{fig:relation}, the first product contains each $X_e$ twice. In the other two every edge occurs twice or not at all. By \eqref{eq:even} they are $\pm1$, and we have to compute the sign for the operators $\hat S_e$. Let $a,b,c,d$ be the corners of $p$ in cyclic order, starting with the smallest one. Two of the edges, $\{a,b\}$ and $\{b,c\}$, are traversed in the positive direction and two in the negative direction, so
+\[
+\hat S_{\{a,b\}}\hat S_{\{b,c\}}\hat S_{\{c,d\}}\hat S_{\{d,a\}}=(i\,g_ag_b)(i\,g_bg_c)(-i\,g_cg_d)(-i\,g_dg_a)=1 .
+\]
+Every plaquette gives $1$, and so do the products.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_relation.tex}
+\caption{The relations \eqref{eq:relations} for the plaquettes. Left: the number of faces of a unit cube with flux is even, so a flux line that enters a cube leaves it. Right: two neighboring coordinate planes, seen from the side. Every flux line that enters the layer between them leaves it, so the parity of the number of flux points is the same in both planes. By the third relation this number is even. The small loop (red) crosses each plane twice, and so do the two lines that wind around the torus (orange) together. One such line alone would cross each plane once, so it cannot occur.}
+\label{fig:relation}
+\end{figure}
+
+\begin{remark}\label{rem:zhou}
+The model of \cite{ZCRKE}, which goes back to \cite{LW,CK}, is defined with string operators $W_e$ that act with $Z$ on $e$ and with $X$ on two adjacent edges. Let $t(e)$ be the end point of $e$. The operator $iW_eA_{t(e)}$ has the form \eqref{eq:Se} up to a sign, for a set $F(e)$ with $3$, $5$ or $7$ elements (a finite computation confirms the condition on adjacent pairs, see \cref{sec:numerics}). Two choices of the sets $F(e)$ are related by a product of commuting two-qubit gates. If the choice is changed for one adjacent pair $\{e,f\}$, then $S_e$ is multiplied by $X_f$ and $S_f$ by $X_e$, and this is conjugation by the controlled phase gate in the $X$ basis. This gate commutes with all $A_v$. So all choices define the same model up to a circuit of bounded depth if the sets $F(e)$ are chosen in the same way at all vertices.
+\end{remark}
+
+\subsection{Strings}\label{sub:strings}
+For a lattice path $\gamma$ with the edges $e_1,\dots,e_k$ in this order let \phantomsection\label{nt:Sgamma}$S_\gamma=S_{e_1}S_{e_2}\cdots S_{e_k}$. It is unitary and commutes with all $B_p$. It commutes with $A_v$ except for the two ends of $\gamma$, if $\gamma$ is not closed.
+
+\begin{lemma}\label{lem:strings}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item Let $W$ and $W'$ be products of operators $S_e$, and let $\mathcal P$ be a set of plaquettes such that every edge occurs an even number of times in $W$, $W'$ and the boundaries of the $p\in\mathcal P$ together. Then $W=\pm W'\prod_{p\in\mathcal P}B_p$.
+\item In the fermionic case, let $\gamma_1,\gamma_2,\gamma_3$ be simple paths that start at the same vertex and have no other vertices in common. Then the operators $S_{\gamma_1},S_{\gamma_2},S_{\gamma_3}$ anticommute pairwise, and
+\begin{equation}\label{eq:threestrings}
+S_{\gamma_3}S_{\gamma_2}S_{\gamma_1}=S_{\gamma_2}S_{\gamma_1}S_{\gamma_3}=S_{\gamma_1}S_{\gamma_3}S_{\gamma_2}=-S_{\gamma_1}S_{\gamma_2}S_{\gamma_3}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The operator $W'^*W\prod_{\mathcal P}B_p$ is a product of operators $S_e$ in which every edge occurs an even number of times, so it is $\pm1$ by \eqref{eq:even}. The $B_p$ have square $1$ and $W'$ is unitary. (b) Among the pairs $(e,f)$ with $e$ in $\gamma_i$ and $f$ in $\gamma_j$, $i\ne j$, only the pair of the first edges is adjacent. The equalities follow by moving one factor past two others, and reversing the order of three factors gives $(-1)^3$.
+\end{proof}
+
+The relation \eqref{eq:threestrings} is the exchange statistics of fermions in the form of Levin and Wen \cite{LW}, see \cref{fig:exchange}.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_exchange.tex}
+\caption{The two sides of \eqref{eq:threestrings} as motions of two charges, with time from left to right. The strings $\gamma_1,\gamma_2,\gamma_3$ lead from $a_0$ to $a_1,a_2,a_3$, and $S_{\gamma_i}$ moves a charge between $a_0$ and $a_i$. In both rows the charges start at $a_1$ and $a_3$ and end at $a_0$ and $a_2$. In the second row the two charges are exchanged, and this gives the factor $-1$.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection{Local generation}\label{sub:generation}
+A Pauli operator is a product of matrices $X_e$ and $Z_e$ with a factor $\pm1$ or $\pm i$. For $p\subset B$ the operator $B_p$ acts on edges of $\mathcal E(B^{+1})$, and so does $A_v$ for $v\in B$.
+
+\begin{lemma}\label{lem:generation}
+Let $B$ be a box whose sides have at most $L-3$ vertices, and let $P$ be a Pauli operator on the edges of $\mathcal E(B)$ that commutes with all checks. Then $P$ is, up to a factor, a product of operators $B_p$ with $p\subset B$ and $A_v$ with $v\in B^{+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta\subset\mathcal E(B)$ be the set of the edges on which $P$ acts with $Z$ or $XZ$. Since $P$ commutes with all $A_v$, every vertex lies on an even number of edges of $\zeta$. A box has no nontrivial cycles, so $\zeta$ is the boundary modulo $2$ of a set $\mathcal P$ of plaquettes in $B$. The operator $P'=P\prod_{p\in\mathcal P}B_p$ contains no $Z$, so it is a factor times $\prod_{e\in\xi}X_e$ with $\xi\subset\mathcal E(B^{+1})$. It commutes with all $B_p$, hence $\xi$ contains an even number of edges of every plaquette.
+
+The sides of $B^{+1}$ have at most $L-1$ vertices. Choose a vertex $v_*$ none of whose coordinates belongs to the corresponding side of $B^{+1}$. The three coordinate lines through $v_*$ do not meet $B^{+1}$. For a closed path $\gamma$ the parity of the number of steps along edges of $\xi$ depends only on the homology class of $\gamma$, and the classes of the three lines generate the homology of the torus. So this parity is even for all closed paths. Let $h(v)\in\{0,1\}$ be the parity of the number of edges of $\xi$ on a path from $v_*$ to $v$. Then $\xi$ is the set of the edges whose ends have different values of $h$. The complement of $B^{+1}$ is connected: a vertex in it has a coordinate outside the side of $B^{+1}$, the other two coordinates can be moved to those of $v_*$, and then the first one. So $h=0$ outside $B^{+1}$, and $P'$ is a factor times $\prod_{h(v)=1}A_v$.
+\end{proof}
+
+\subsection{Configurations of excitations}\label{sub:configurations}
+\phantomsection\label{nt:S}Let $\Sc$ be the set of all plaquettes and all vertices except $v_0$. We write $s$ for an element of $\Sc$ and also for the check $A_v$ or $B_p$ that belongs to it. By \eqref{eq:relations} the check $A_{v_0}$ is the product of the other $A_v$. \phantomsection\label{nt:c}A \emph{configuration} is a map $c:\Sc\to\{0,1\}$, and $\Pi_c$ is the projection on the vectors $\psi$ with $s\psi=(-1)^{c_s}\psi$ for all $s\in\Sc$. In the range of $\Pi_c$ the check $A_{v_0}$ has the value $(-1)^{\sum_{v\ne v_0}c_v}$. \phantomsection\label{nt:dP}For a Pauli operator $P$ let $\partial P$ be the configuration with $(\partial P)_s=1$ if and only if $P$ anticommutes with $s$. Then $P\Pi_c=\Pi_{c+\partial P}P$, where configurations are added modulo $2$.
+
+A configuration is \emph{closed} if every unit cube has an even number of faces $p$ with $c_p=1$. \phantomsection\label{nt:wind}For a closed $c$ and $i=1,2,3$ let $\wind_i(c)$ be the parity of the number of plaquettes $p$ with $c_p=1$ in the plane $\{x_i=a\}$. Two neighboring planes bound a layer of unit cubes. Every plaquette between them, that is, orthogonal to them, is a face of two cubes of the layer. So $\wind_i(c)$ does not depend on $a$. We call $\wind(c)\in\{0,1\}^3$ the \emph{winding} of $c$.
+
+\begin{lemma}\label{lem:syndromes}
+A configuration $c$ is of the form $c=\partial M$ for a Pauli operator $M$ if and only if it is closed and $\wind(c)=0$. If $\Pi_c\ne0$ then $c$ has this property.
+\end{lemma}
+
+\begin{proof}
+If $c=\partial M$ or $\Pi_c\ne0$, then $c$ is closed and has winding $0$ by \eqref{eq:relations}. Conversely let $c$ be closed with $\wind(c)=0$. Plaquettes are the edges of the dual lattice, and the plaquettes with $c_p=1$ form a cycle modulo $2$ in it. Its intersection numbers with the three coordinate planes vanish, so it is the boundary of a set of plaquettes of the dual lattice, that is, of a set $\xi$ of edges: $c_p$ is the parity of the number of $e\in\xi$ with $e\subset p$. The operator $\prod_{e\in\xi}X_e$ anticommutes exactly with the $B_p$ with $c_p=1$ and commutes with all $A_v$. For each $v\ne v_0$ with $c_v=1$ we multiply it by $S_\gamma$, where $\gamma$ is a path from $v_0$ to $v$. This operator commutes with all $B_p$ and with all $A_{v'}$, $v'\ne v,v_0$.
+\end{proof}
+
+The set $\Sc$ does not contain $v_0$, and for this reason there is no condition on the number of charges. \Cref{fig:membrane} shows the two kinds of operators that create excitations.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_membrane.tex}
+\caption{Creation of excitations, in a plane section. Left: a product of $X_e$ over a membrane (gray) creates a flux loop at its boundary, which is seen here as two red points. Right: a product of $S_e$ along a path creates a charge at $v$ and a charge at $v_0$, where it costs no energy. A closed string (blue) measures the flux through it. It has the sign $-1$ only if it surrounds an odd number of red points.}
+\label{fig:membrane}
+\end{figure}
+
+\section{Frozen partition functions}\label{sec:frozen}
+
+\subsection{Cells}\label{sub:cells}
+\phantomsection\label{nt:w}Let $w=r+5$. For $L\ge4w$ we divide $\Z/L\Z$ into $\lfloor L/w\rfloor$ arcs with at least $w$ and at most $2w-1$ vertices. A \emph{cell} is a product of three such arcs. Let $\ell_L=\lfloor L/w\rfloor$. Two different cells are \emph{adjacent} if they contain vertices at distance $1$ in the maximum norm, so a cell has at most $26$ neighbors. An edge from $v$ to $v+\hat\mu$ and a plaquette with the smallest corner $v$ are assigned to the cell of $v$, and a check to the cell of its vertex or plaquette. A cell has at most $q=32w^3$ checks.
+
+A Pauli operator $P$ \emph{touches} a cell $b$ if it acts on an edge of $b$ or anticommutes with a check of $b$, where $A_{v_0}$ is included. If $P$ acts on edges of a cube $B$ with $r+1$ vertices on each side, then the checks that anticommute with it belong to vertices and plaquettes in $B^{+2}$. The box $B^{+2}$ has $r+5=w$ vertices on each side. So it meets at most two arcs in every direction, and
+\begin{equation}\label{eq:touch}
+\text{the cells touched by a term $P$ of $V$ are at most $8$, and any two of them are adjacent.}
+\end{equation}
+\phantomsection\label{nt:g}The terms $P$ that touch a given cell all act on some edge near this cell, and
+\begin{equation}\label{eq:g}
+\sum_{P\text{ touches }b}\abs{v_P}\le g\,\eps(V),\qquad g=192w^3,
+\end{equation}
+because the edges at distance at most $w$ from $b$ are at most $3(4w)^3$.
+
+\subsection{Definition}\label{sub:deffrozen}
+\phantomsection\label{nt:H0p}Let $H_0'=\sum_{s\in\Sc}J_s\frac{1-s}2$. This is $H_0$ without the term at $v_0$. \phantomsection\label{nt:R}For a set $R$ of cells let
+\begin{equation}\label{eq:KR}
+V_R=\sum_{P\text{ touches no cell of }R}v_PP,\qquad K_R=H_0'+V_R .
+\end{equation}
+\phantomsection\label{nt:E}For a configuration $c$ let $E(c)=\sum_{s\in\Sc}J_sc_s$ be its energy, and let $a(c)$ be the number of cells that contain a check $s\in\Sc$ with $c_s=1$. Since $J_s\ge1$,
+\begin{equation}\label{eq:aE}
+a(c)\le E(c).
+\end{equation}
+We say that $c$ is a configuration \emph{on} $R$ if $c_s=0$ for all $s$ outside the cells of $R$. For such a $c$ let $\Pi_R^c$ be the projection on the vectors $\psi$ with $s\psi=(-1)^{c_s}\psi$ for the checks $s\in\Sc$ of the cells of $R$. It commutes with $K_R$. \phantomsection\label{nt:ZR}Define
+\begin{equation}\label{eq:ZR}
+Z_R(c)=\Tr\bigl(\Pi_R^c\,e^{-\beta K_R}\bigr).
+\end{equation}
+In particular $Z_\varnothing(0)=\Tr e^{-\beta(H_0'+V)}$.
+
+\begin{lemma}\label{lem:berezin}
+If $R\subset R'$ then $Z_{R'}(0)\le e^{\beta g\eps(V)\abs{R'\setminus R}}Z_R(0)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi=\Pi_{R'}^0$. This is a projection with $\Pi\le\Pi_R^0$, and it commutes with $K_{R'}$. Put $W=K_R-K_{R'}$. This is the sum of the terms $v_PP$ that touch $R'\setminus R$ and do not touch $R$, so $\norm W\le g\eps(V)\abs{R'\setminus R}$ by \eqref{eq:g}. Berezin's inequality \cite{Berezin} says that $\Tr\bigl(\Pi e^{A}\Pi\bigr)\ge\Tr_{\operatorname{ran}\Pi}e^{\Pi A\Pi}$ for self-adjoint $A$. It is a consequence of Jensen's inequality in an eigenbasis of $\Pi A\Pi$. With $A=-\beta K_R$, and because $\Pi_R^0$ commutes with $K_R$,
+\[
+Z_R(0)\ge\Tr\bigl(\Pi e^{-\beta K_R}\Pi\bigr)\ge\Tr_{\operatorname{ran}\Pi}e^{-\beta(\Pi K_{R'}\Pi+\Pi W\Pi)}\ge e^{-\beta\norm W}\Tr\bigl(\Pi e^{-\beta K_{R'}}\bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{The main estimate}\label{sub:mainestimate}
+\begin{proposition}\label{prop:static}
+For every $r$ there are $T_0\ge12$, $\eps_0>0$ and $L_0$ such that the following holds for $\eps(V)\le\eps_0$, $L\ge L_0$ and $T_0\le\beta<\infty$. For every set $R$ of cells and every closed configuration $c$ on $R$
+\begin{equation}\label{eq:static}
+Z_R(c)\le e^{-\beta(E(c)-\frac14a(c))}\,Z_R(0).
+\end{equation}
+\end{proposition}
+
+By \eqref{eq:aE} the exponent is at most $-\frac34\beta E(c)$. The configuration $c$ may contain single charges and flux loops with winding. The constants do not depend on $J_*$. The proof takes the next two sections. In \cref{thm:main,thm:peierls,thm:memory} we take $\beta_0=T_0$.
+
+\section{Histories and their pieces}\label{sec:pieces}
+
+In this section $R$ is a set of cells and $c$ is a closed configuration on $R$. We write $\eps=\eps(V)$.
+
+\subsection{Histories}\label{sub:histories}
+\phantomsection\label{nt:history}We expand $e^{-\beta K_R}$ in powers of $V_R$. A \emph{history} $h$ consists of times $0<t_1<\dots<t_m<\beta$, of terms $P_1,\dots,P_m$ of $V_R$, and of a configuration $c(0)$ that is equal to $c$ on the checks of $R$. It defines the configurations
+\begin{equation}\label{eq:ct}
+c(t)=c(0)+\sum_{i:\,t_i<t}\partial P_i\qquad(0\le t\le\beta).
+\end{equation}
+The Dyson series and $P\Pi_{c'}=\Pi_{c'+\partial P}P$ give
+\begin{equation}\label{eq:dyson}
+Z_R(c)=\int w(h)\,dh,\qquad w(h)=\prod_{i=1}^m(-v_{P_i})\ e^{-\int_0^\beta E(c(t))\,dt}\ \Tr\bigl(\Pi_{c(0)}P_m\cdots P_1\bigr).
+\end{equation}
+Here $\int dh$ stands for the sum over $m$, over $P_1,\dots,P_m$ and over $c(0)$, and for the Lebesgue integral over the times. For a fixed $L$ everything converges absolutely. The weight $w(h)$ vanishes unless $c(\beta)=c(0)$ and $\Pi_{c(t)}\ne0$ for all $t$. We consider only such histories, and we think of time as a circle of length $\beta$. A term of $V_R$ does not touch $R$, so $c(t)=c$ on the checks of $R$ for all $t$. We write
+\begin{equation}\label{eq:cprime}
+c(t)=c+c'(t),
+\end{equation}
+where $c'(t)$ vanishes on $R$. By \cref{lem:syndromes} the configuration $c(t)$ is closed with winding $0$, so $c'(t)$ is closed and $\wind(c'(t))=\wind(c)$.
+
+\subsection{Blocks and pieces}\label{sub:blocks}
+\phantomsection\label{nt:slabs}Let $T_0\ge12$, $\beta\ge T_0$ and
+\begin{equation}\label{eq:slabs}
+n=\lfloor\beta/T_0\rfloor,\qquad T=\beta/n\in[T_0,2T_0).
+\end{equation}
+The time circle is divided into the $n$ \emph{slabs} $[(k-1)T,kT]$, $k\in\Z/n\Z$. A \emph{block} is a pair $(b,k)$ of a cell $b\notin R$ and a $k\in\Z/n\Z$. Two different blocks $(b,k)$ and $(b',k')$ are adjacent if $b$ and $b'$ are equal or adjacent and $k-k'\in\{-1,0,1\}$ modulo $n$. A block has at most $80$ neighbors.
+
+The block $(b,k)$ is \emph{occupied} in the history $h$ if some $P_i$ with $t_i$ in the $k$-th slab touches $b$, or if $c'(t)$ is different from $0$ on the checks of $b$ for some $t$ in the $k$-th slab. \phantomsection\label{nt:piece}The connected components of the set of occupied blocks are the \emph{pieces} of $h$, see \cref{fig:blocks}. By \eqref{eq:touch} the blocks that are touched by one $P_i$ belong to one piece, and we say that $P_i$ belongs to this piece.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_blocks.tex}
+\caption{A history with one space direction drawn. Time runs upwards and is periodic. Dots are terms of $V$, thick lines are excitations. The shaded blocks are occupied and form three pieces. In the piece on the right an excitation is present at all times.}
+\label{fig:blocks}
+\end{figure}
+
+For a piece $Y$ let $P_Y$ be the product of the $P_i$ that belong to $Y$, in the order of their times. For a time $t$ in the $k$-th slab let $c_Y(t)$ be the configuration that is equal to $c'(t)$ on the checks of the cells $b$ with $(b,k)\in Y$ and $0$ elsewhere.
+
+\begin{lemma}\label{lem:pieces}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item $P_Y$ commutes with all checks.
+\item $c_Y(t)$ is closed for every $t$, and $\wind(c_Y(t))$ does not depend on $t$.
+\item If $\wind(c_Y(t))\ne0$ then $Y$ contains at least $\ell_L$ blocks in every slab.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $s\in\Sc$ be a check of a cell $b\notin R$. The set of the times $t$ with $c'_s(t)=1$ is a union of intervals on the circle, and a time $t_i$ is an end of one of them if and only if $P_i$ anticommutes with $s$. Let $I$ be one of these intervals. The blocks $(b,k)$ of the slabs that meet $I$ are occupied, and consecutive ones are adjacent. So they lie in one piece. The two $P_i$ at the ends of $I$ touch $b$ in slabs that meet $I$, and they belong to the same piece. Hence the number of the $P_i$ in $Y$ that anticommute with $s$ is even. The checks of $R$ commute with all $P_i$. Since $A_{v_0}$ is the product of the other $A_v$, it also commutes with $P_Y$.
+
+(b) The faces of a unit cube are assigned to cells that are equal or adjacent. If two faces $p,p'$ have $c'_p(t)=c'_{p'}(t)=1$, then their blocks are occupied and lie in one piece. So for every cube, the faces with $c'_p(t)=1$ belong to one piece, and their number is even because $c'(t)$ is closed. This shows that $c_Y(t)$ is closed. When $t$ passes from one slab to the next, $c_Y(t)$ does not change: if $c'(kT)\ne0$ on the checks of $b$, then the blocks of $b$ in both slabs are occupied. At a time $t_i$ with $P_i$ in $Y$ the configuration $c_Y$ changes by $\partial P_i$, which has winding $0$ by \cref{lem:syndromes}. At the other times $t_i$ it does not change.
+
+(c) If $\wind_i(c_Y(t))=1$ then every plane $\{x_i=a\}$ contains a plaquette $p$ with $(c_Y(t))_p=1$. So the cells of $Y$ in the slab of $t$ meet all $\ell_L$ arcs in the direction $i$.
+\end{proof}
+
+\subsection{Extraction of pieces}\label{sub:extraction}
+\phantomsection\label{nt:F}For the given $\beta$, $V$ and $L$ let
+\begin{equation}\label{eq:F}
+F=\max_{(R,c)}\ e^{\beta(E(c)-\frac14a(c))}\,\frac{Z_R(c)}{Z_R(0)},
+\end{equation}
+where $R$ runs over all sets of cells and $c$ over all closed configurations on $R$. Since $c=0$ is allowed, $F\ge1$. \Cref{prop:static} says that $F=1$. Let
+\begin{equation}\label{eq:lambda}
+\lambda=2^q\,e^{1+81g\eps T}\Bigl(e^{-\frac34T}+e^{\frac14T}(g\eps T)^{1/8}\Bigr).
+\end{equation}
+
+\phantomsection\label{nt:Q}Let $\mathcal Q$ be a finite nonempty set of connected sets of blocks such that different elements are disjoint and no block of one is adjacent to a block of another. We write $\abs{\mathcal Q}$ for the total number of blocks in the elements of $\mathcal Q$. We consider the histories for which every $Y\in\mathcal Q$ is a piece. For such a history let its \emph{data} on $\mathcal Q$ consist of the pairs $(t_i,P_i)$ for which $P_i$ belongs to an element of $\mathcal Q$, and of the configurations $c_Y((k-1)T)$ for $Y\in\mathcal Q$ and all $k$. The data determine $c_Y(t)$ for all $t$ and $Y\in\mathcal Q$.
+
+\begin{lemma}\label{lem:extraction}
+Let $g\eps T\le1$. Let $\varphi$ be a function of the data on $\mathcal Q$ with $\abs\varphi\le1$. Then
+\begin{equation}\label{eq:extraction}
+\Bigl|\,e^{\beta E(c)}\int_{\{h:\ \text{every $Y\in\mathcal Q$ is a piece of $h$}\}}\varphi\,w(h)\,dh\Bigr|\ \le\ F\,e^{\frac14\beta a(c)}\,\lambda^{\abs{\mathcal Q}}\,Z_R(0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the sum over the rest of the history.} Let $Q_k$ be the set of the cells $b$ for which $(b,k)$ lies in an element of $\mathcal Q$, and let $G_k$ be the set of the cells $b\notin R$ for which $(b,k)$ lies in an element of $\mathcal Q$ or is adjacent to such a block. We fix the data and write $c_k$ for the sum of the $c_Y((k-1)T)$, $c^D(t)$ for the sum of the $c_Y(t)$, and $P_{i_1},\dots,P_{i_l}$ for the operators in the data with times in the $k$-th slab, in the order of time. The elements of $\mathcal Q$ are pieces of $h$ with these data if and only if in the $k$-th slab, for every $k$,
+\begin{itemize}[nosep]
+\item no other $P_i$ touches a cell of $G_k$, and
+\item $c'(t)$ is equal to $c^D(t)$ on the cells of $G_k$. In particular it vanishes on $G_k\setminus Q_k$.
+\end{itemize}
+Let
+\[
+H_k^{\rm out}=\sum_{s\in\Sc\text{ not in cells of }R\cup G_k}J_s\frac{1-s}2+V_{R\cup G_k}.
+\]
+This operator commutes with the checks of the cells of $R\cup G_k$. It also commutes with $P_{i_1},\dots,P_{i_l}$: these operators touch cells of $Q_k$ only, so they act on edges of these cells and commute with the checks of all other cells, while the terms of $V_{R\cup G_k}$ act on no edge of a cell of $G_k$. \phantomsection\label{nt:Ok}Let
+\begin{equation}\label{eq:Ok}
+\mathcal O_k=e^{-TE(c)}\ \prod_{j=1}^l(-v_{P_{i_j}})\ e^{-\int_{(k-1)T}^{kT}E(c^D(t))\,dt}\ P_{i_l}\cdots P_{i_1}\,\Pi^{c+c_k}_{R\cup G_k}\,e^{-TH_k^{\rm out}} .
+\end{equation}
+If we expand $e^{-TH_k^{\rm out}}$ in powers of $V_{R\cup G_k}$ and put all operators in the order of time, we obtain the part of the Dyson series for $e^{-TK_R}$ in the $k$-th slab with the two properties above. Therefore the integral of $w(h)$ over all histories with the given data is
+\begin{equation}\label{eq:traceO}
+\Tr\bigl(\mathcal O_n\mathcal O_{n-1}\cdots\mathcal O_1\bigr).
+\end{equation}
+
+\emph{Step 2: H\"older's inequality.} We have $\abs{\Tr(\mathcal O_n\cdots\mathcal O_1)}\le\prod_k\norm{\mathcal O_k}_n$ with $\norm X_n=(\Tr\abs X^n)^{1/n}$. The product of the $P_{i_j}$ is unitary, and the projection $\Pi=\Pi^{c+c_k}_{R\cup G_k}$ commutes with $H_k^{\rm out}$. So
+\[
+\norm{\Pi e^{-TH_k^{\rm out}}}_n^n=\Tr\bigl(\Pi e^{-\beta H_k^{\rm out}}\bigr)=e^{\beta E(c+c_k)}Z_{R\cup G_k}(c+c_k),
+\]
+because $K_{R\cup G_k}=H_k^{\rm out}+E(c+c_k)$ on the range of $\Pi$. If $\Pi\ne0$ then $c+c_k$ is closed. Indeed, if a face of a unit cube belongs to a cell of $Q_k$, then all its faces belong to cells of $R\cup G_k$, and the product of the six checks is $1$. All other cubes have an even number of faces with $c_p=1$ because $c$ is closed. By the definition of $F$, \cref{lem:berezin} and $a(c+c_k)=a(c)+a(c_k)$,
+\[
+e^{\beta E(c+c_k)}Z_{R\cup G_k}(c+c_k)\le F\,e^{\frac14\beta(a(c)+a(c_k))+\beta g\eps\abs{G_k}}\,Z_R(0).
+\]
+We take the $n$-th root and multiply over $k$. Since $\beta/n=T$ and $\sum_k\abs{G_k}\le81\abs{\mathcal Q}$,
+\begin{equation}\label{eq:holder}
+e^{\beta E(c)}\abs{\Tr(\mathcal O_n\cdots\mathcal O_1)}\le F\,e^{\frac14\beta a(c)}Z_R(0)\ e^{81g\eps T\abs{\mathcal Q}}\prod_i\abs{v_{P_i}}\ e^{-\int_0^\beta E(c^D(t))\,dt+\frac T4\sum_ka(c_k)},
+\end{equation}
+where $i$ runs over the data. See \cref{fig:slabs}.
+
+\emph{Step 3: the sum over the data.} \phantomsection\label{nt:calT}Let $\mathcal T$ be the set of the blocks in $\mathcal Q$ that are touched by an operator of the data. A block of $\mathcal Q$ that is not in $\mathcal T$ is occupied because of an excitation, and this excitation is present during the whole slab. Since $E(c^D(t))\ge a(c^D(t))$, such a block contributes at least $T$ to the integral of the energy. Every block contributes at most $1$ to $\sum_ka(c_k)$. So the last exponential in \eqref{eq:holder} is at most $e^{-\frac34T(\abs{\mathcal Q}-\abs{\mathcal T})+\frac14T\abs{\mathcal T}}$.
+
+For a given $\mathcal T$ there are at least $\abs{\mathcal T}/8$ operators in the data by \eqref{eq:touch}. Let $x=g\eps T$. The sum over the data of the product of the $\abs{v_{P_i}}$, with $m\ge\abs{\mathcal T}/8$ operators, is by \eqref{eq:g} at most
+\[
+\sum_{m\ge\abs{\mathcal T}/8}\frac{(x\abs{\mathcal Q})^m}{m!}\le x^{\abs{\mathcal T}/8}\sum_m\frac{\abs{\mathcal Q}^m}{m!}=x^{\abs{\mathcal T}/8}e^{\abs{\mathcal Q}},
+\]
+where we used $x\le1$. The configurations $c_k$ can be chosen in at most $2^{q\abs{\mathcal Q}}$ ways. The sum over $\mathcal T$ gives
+\[
+\sum_{\mathcal T}e^{-\frac34T(\abs{\mathcal Q}-\abs{\mathcal T})}\bigl(e^{\frac14T}x^{1/8}\bigr)^{\abs{\mathcal T}}=\bigl(e^{-\frac34T}+e^{\frac14T}x^{1/8}\bigr)^{\abs{\mathcal Q}} .
+\]
+Together this is \eqref{eq:extraction}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_slabs.tex}
+\caption{The extraction of a piece (dark). In each slab the cells of $G_k$ (dark and light) are frozen, and the operator $\mathcal O_k$ contains $e^{-TH_k^{\rm out}}$ on the white part. H\"older's inequality replaces the product of $n$ different slab operators by a geometric mean of $n$ traces. In each trace one of the frozen patterns extends through all times.}
+\label{fig:slabs}
+\end{figure}
+
+\subsection{Counting}\label{sub:counting}
+\begin{lemma}\label{lem:counting}
+In a graph in which every vertex has at most $\Delta\ge2$ neighbors, the number of connected sets of $m$ vertices that contain a given vertex is at most $(e\Delta)^m$.
+\end{lemma}
+\begin{proof}
+For $m=1$ this is clear. Let $m\ge2$ and choose every vertex independently with probability $p=1/\Delta$. The events that a given connected set $A$ with $m$ vertices is the cluster of the given vertex are disjoint for different $A$. A connected set $A$ has at most $\Delta m-2(m-1)\le(\Delta-1)m$ neighbors outside. So each event has at least the probability $p^m(1-p)^{(\Delta-1)m}\ge(e\Delta)^{-m}$.
+\end{proof}
+
+\phantomsection\label{nt:K}We use this for blocks with $\Delta=80$ and write $K=80e$. We now choose the constants. First let $T_0\ge12$ be so large that $2^qe^2e^{-\frac34T_0}\le\frac1{400K}$. Then let $\eps_0$ be so small that $162g\eps_0T_0\le1$ and $2^qe^2e^{\frac12T_0}(2g\eps_0T_0)^{1/8}\le\frac1{400K}$. Since $T_0\le T<2T_0$, we have for all $\eps\le\eps_0$ and all $\beta\ge T_0$
+\begin{equation}\label{eq:small}
+K\lambda\le\frac1{200} .
+\end{equation}
+The numbers $T_0$ and $\eps_0$ depend on $w$ only, that is, on $r$.
+
+\section{Proof of the main estimate}\label{sec:static}
+
+We prove \cref{prop:static}. Let $\eps\le\eps_0$ and $\beta\ge T_0$. We show that for every $R$ and every closed configuration $c\ne0$ on $R$
+\begin{equation}\label{eq:bootstrap}
+e^{\beta(E(c)-\frac14a(c))}\,\frac{Z_R(c)}{Z_R(0)}\le\frac14+\frac F2 .
+\end{equation}
+For $c=0$ the left side is $1$. The maximum in \eqref{eq:F} is attained, so either $F=1$ or $F\le\frac14+\frac F2$. The second case gives $F\le\frac12$, which contradicts $F\ge1$. So \eqref{eq:bootstrap} proves the proposition, see \cref{fig:bootstrap}.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_bootstrap.tex}
+\caption{The end of the proof of \cref{prop:static}. The number $F$ is at least $1$, and it is equal to $1$ or it satisfies $F\le\frac14+\frac F2$. The line $y=\frac14+\frac x2$ is below the diagonal for $x>\frac12$, so no $F>1$ is possible.}
+\label{fig:bootstrap}
+\end{figure}
+
+\subsection{Configurations without winding}\label{sub:nowinding}
+Let $\wind(c)=0$ and $c\ne0$. By \cref{lem:syndromes} there is a Pauli operator $M$ with $\partial M=c$. \phantomsection\label{nt:sigma}For a Pauli operator $P$ let $\sigma(P)\in\{1,-1\}$ be defined by $M^*PM=\sigma(P)P$. For $s\in\Sc$ we have $M^*sM=(-1)^{c_s}s$. Therefore $M^*\Pi_R^cM=\Pi_R^0$, and on the range of $\Pi_R^0$ the operator $M^*H_0'M$ is equal to $H_0'+E(c)$. Hence
+\begin{equation}\label{eq:conjugation}
+e^{\beta E(c)}Z_R(c)=\Tr\Bigl(\Pi_R^0\,\exp\Bigl(-\beta\Bigl(H_0'+\sum_{P\text{ touches no cell of }R}\sigma(P)v_PP\Bigr)\Bigr)\Bigr).
+\end{equation}
+We expand the right side as in \eqref{eq:dyson}. The histories are those of $Z_R(0)$, and compared with $Z_R(0)$ the weight has the additional sign
+\begin{equation}\label{eq:signs}
+\prod_{i=1}^m\sigma(P_i)=\prod_{Y}\sigma(P_Y),
+\end{equation}
+where $Y$ runs over the pieces of the history.
+
+We call a connected set $Y$ of blocks \emph{large} if $\abs Y\ge\ell_L/8$. \phantomsection\label{nt:BY}If $Y$ is not large, then the cells of its blocks meet at most $\abs Y$ arcs in every direction, and these arcs are consecutive. Let $B(Y)$ be the box that is the product of these arcs. Its sides have at most $2w\abs Y\le L/4$ vertices. We say that $Y$ \emph{surrounds} a cell $b$ if $b$ contains a vertex of $B(Y)^{+2}$.
+
+\begin{lemma}\label{lem:sign}
+Let $Y$ be a piece that is not large. If $Y$ surrounds neither a cell that is excited in $c$ nor the cell of $v_0$, then $\sigma(P_Y)=1$.
+\end{lemma}
+\Cref{fig:sign} shows pieces of both kinds.
+\begin{proof}
+The operators in $Y$ act on edges that are assigned to cells of $Y$, so $P_Y$ is a Pauli operator on the edges of $\mathcal E(B(Y)^{+1})$. By \cref{lem:pieces}(a) it commutes with all checks. The sides of $B(Y)^{+1}$ have at most $L/4+2\le L-3$ vertices, and \cref{lem:generation} says that $P_Y$ is a factor times a product of operators $B_p$ with $p\subset B(Y)^{+1}$ and $A_v$ with $v\in B(Y)^{+2}$. By assumption $c_s=0$ for all these checks and $v_0\notin B(Y)^{+2}$. So $M$ commutes with all of them.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_sign.tex}
+\caption{The signs in \eqref{eq:signs}, in space. The frozen set $R$ contains a flux loop (two red points in the section). A piece that does not surround an excitation has the sign $1$, because its operator is a product of checks in its box. Only pieces that surround an excitation, such as the closed string on the right, or very large pieces, can have the sign $-1$.}
+\label{fig:sign}
+\end{figure}
+
+Let $\mathcal X$ be the set of the connected sets $Y$ of blocks that are large or surround a cell that is excited in $c$ or the cell of $v_0$. For every history
+\[
+\prod_Y\sigma(P_Y)=\prod_Y\bigl(1-2\cdot\mathbf 1[\sigma(P_Y)=-1]\bigr)=\sum_{\mathcal Q}(-2)^{\#\mathcal Q}\,\mathbf 1[\sigma(P_Y)=-1\text{ for all }Y\in\mathcal Q],
+\]
+where $\mathcal Q$ runs over the sets of pieces and $\#\mathcal Q$ is the number of elements. By \cref{lem:sign} only $\mathcal Q\subset\mathcal X$ contribute. The term $\mathcal Q=\varnothing$ gives $Z_R(0)$. For the other terms we use \cref{lem:extraction} for the configuration $0$ on $R$, where $\varphi$ is the indicator function, which depends on the data only. This gives
+\begin{equation}\label{eq:sumQ}
+e^{\beta E(c)}\frac{Z_R(c)}{Z_R(0)}\le1+F\sum_{\varnothing\ne\mathcal Q\subset\mathcal X}\ \prod_{Y\in\mathcal Q}2\lambda^{\abs Y}\le1+F\Bigl(\exp\Bigl(\sum_{Y\in\mathcal X}2\lambda^{\abs Y}\Bigr)-1\Bigr).
+\end{equation}
+
+If $Y$ is not large, has $m$ blocks and surrounds the cell $b$, then all cells of $Y$ are at distance at most $m$ from $b$, where the distance is measured in the number of arcs in each direction. So $Y$ contains one of at most $n(2m+1)^3$ blocks. There are at most $\ell_L^3n$ blocks in all. By \cref{lem:counting} and \eqref{eq:small}
+\[
+\sum_{Y\in\mathcal X}2\lambda^{\abs Y}\le2n\,(a(c)+1)\sum_{m\ge1}(2m+1)^3(K\lambda)^m+2n\,\ell_L^3\sum_{m\ge\ell_L/8}(K\lambda)^m .
+\]
+The first series is at most $\frac{27}{200}+\frac{125}{200^2}+\dots\le0.14$. For $L\ge L_0$ the second term is at most $\frac n{10}$. Since $a(c)+1\le2a(c)$, the right side is at most $n\,a(c)$. We insert this into \eqref{eq:sumQ}. Since $\frac\beta4=\frac{nT}4\ge3n$,
+\[
+e^{\beta(E(c)-\frac14a(c))}\frac{Z_R(c)}{Z_R(0)}\le e^{-3n\,a(c)}\bigl(1+F\,e^{n\,a(c)}\bigr)\le e^{-3}+F\,e^{-2}\le\frac14+\frac F2 .
+\]
+This is \eqref{eq:bootstrap}.
+
+\subsection{Configurations with winding}\label{sub:winding}
+Let $\wind(c)\ne0$. We use the expansion \eqref{eq:dyson} of $Z_R(c)$ itself. For every history that contributes, $\wind(c'(t))=\wind(c)\ne0$. Since $c'(t)$ is the sum of the $c_Y(t)$ over the pieces, there is a piece $Y$ with $\wind(c_Y(t))\ne0$, and this holds for all $t$ by \cref{lem:pieces}. We call it a \emph{winding piece}. By \cref{lem:pieces}(c) it contains at least $\ell_L$ blocks in every slab, see \cref{fig:winding}. The set $\mathcal W(h)$ of the winding pieces of $h$ is not empty, so
+\[
+1=-\sum_{\varnothing\ne\mathcal Q\subset\mathcal W(h)}(-1)^{\#\mathcal Q}.
+\]
+We insert this into \eqref{eq:dyson} and apply \cref{lem:extraction} to every $\mathcal Q$, where $\varphi$ is the indicator function that all $Y\in\mathcal Q$ are winding pieces. A winding piece has at least $n\ell_L$ blocks and contains one of the at most $\ell_L^3$ blocks in the first slab. Hence
+\[
+e^{\beta(E(c)-\frac14a(c))}\frac{Z_R(c)}{Z_R(0)}\le F\Bigl(\exp\Bigl(\sum_{Y\text{ winding}}\lambda^{\abs Y}\Bigr)-1\Bigr)\le F\Bigl(\exp\Bigl(\ell_L^3\sum_{m\ge n\ell_L}(K\lambda)^m\Bigr)-1\Bigr)\le\frac F2
+\]
+for $L\ge L_0$. This proves \eqref{eq:bootstrap} in the second case and completes the proof of \cref{prop:static}.\qed
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_winding.tex}
+\caption{A frozen flux line that winds around the torus (red, in $R$). The total winding of a configuration is $0$. So a second winding line (blue) must exist at all times outside $R$, and the piece that contains it has at least $\ell_L$ blocks in every slab.}
+\label{fig:winding}
+\end{figure}
+
+\begin{remark}\label{rem:nolimit}
+In both cases the exponents are proportional to the number $n$ of slabs, and there is no upper bound on $\beta$ in terms of $L$. The estimate for a single trace has the form $1+F(e^{na(c)}-1)$, which would be useless if it were compared with $1$. It is sufficient because the energy gives the factor $e^{-\frac14\beta a(c)}$ with $\frac14\beta\ge3n$.
+\end{remark}
+
+\section{The probability of large clusters}\label{sec:peierls}
+
+We prove \cref{thm:peierls} with $\beta_0=T_0$. Let first $\beta<\infty$, let $n$ and $T$ be as in \eqref{eq:slabs}, and let $Z=\Tr e^{-\beta H}$. The Hamiltonian $H$ contains the term $J_*\frac{1-A_{v_0}}2\ge0$, which is not contained in $H_0'+V$. Since $H\le H_0'+V+J_*$,
+\begin{equation}\label{eq:freecheck}
+Z_\varnothing(0)=\Tr e^{-\beta(H_0'+V)}\le e^{\beta J_*}Z .
+\end{equation}
+
+\phantomsection\label{nt:event}Let $\Pi^{\mathfrak A}$ be the projection on the configurations for which $b$ lies in an excited cluster of at least $m$ cells. The probability in \cref{thm:peierls} is
+\[
+\mathbf P(\mathfrak A)=\frac1Z\Tr\bigl(e^{-(\beta-T)H}\,e^{-TH}\,\Pi^{\mathfrak A}\bigr).
+\]
+We expand only the factor $e^{-TH}$. A history is now given on the time interval $[0,T]$, with $R=\varnothing$ and without the condition $c(T)=c(0)$. A cell is \emph{occupied} if it is touched by some $P_i$ or if $c(t)\ne0$ on its checks for some $t\in[0,T]$. If $c(0)$ is a configuration in the event $\mathfrak A$, then $b$ is excited at time $0$. Let $Q$ be the connected component of the set of the occupied cells that contains $b$. The excited cluster of $b$ at time $0$ is contained in $Q$, so $\abs Q\ge m$, and the configuration $c(0)$ on $Q$ decides whether $\mathfrak A$ holds.
+
+We fix $Q$, the pairs $(t_i,P_i)$ for which $P_i$ touches a cell of $Q$, and the configuration $c_1$ of the checks in $\Sc$ of the cells of $Q$ at time $0$. If $v_0$ is in a cell of $Q$ we also fix the value of $A_{v_0}$ at time $0$, which can be chosen in two ways. Let $G$ be the union of $Q$ and the cells adjacent to cells of $Q$. As in Step 1 of the proof of \cref{lem:extraction}, the sum over all histories with these data is an operator
+\[
+\mathcal O=\prod_i(-v_{P_i})\ e^{-\int_0^TE(c^D(t))\,dt}\ P_{i_l}\cdots P_{i_1}\,\Pi_G^{c_1}\,N\,e^{-T(H^{\rm out}+N')},
+\]
+where $H^{\rm out}$ is defined as before with $G$ instead of $R\cup G_k$. The operators $N$ and $N'$ come from the term at $v_0$. If $v_0$ is in a cell of $Q$, then $N$ is a projection on an eigenspace of $A_{v_0}$, multiplied by a number in $[0,1]$, and $N'=0$. If $v_0$ is in a cell of $G$ but not of $Q$, then $N=e^{-TJ_*(1-A_{v_0})/2}$ and $N'=0$. If $v_0$ is not in a cell of $G$, then $N=1$ and $N'=J_*(1-A_{v_0})/2$. In all cases $0\le N\le1$, $N'\ge0$, and $N$ commutes with $\Pi_G^{c_1}$ and with $H^{\rm out}$. Therefore
+\begin{equation}\label{eq:normO}
+\norm{\Pi_G^{c_1}Ne^{-T(H^{\rm out}+N')}}_n^n\le\Tr\bigl(\Pi_G^{c_1}e^{-\beta(H^{\rm out}+N')}\bigr)\le\Tr\bigl(\Pi_G^{c_1}e^{-\beta H^{\rm out}}\bigr)=e^{\beta E(c_1)}Z_G(c_1),
+\end{equation}
+where the second inequality holds because $A\mapsto\Tr e^A$ is monotone.
+
+By \cref{prop:static}, \cref{lem:berezin} and \eqref{eq:freecheck},
+\[
+e^{\beta E(c_1)}Z_G(c_1)\le e^{\frac14\beta a(c_1)+\beta g\eps\abs G}\,e^{\beta J_*}Z .
+\]
+The configuration $c_1$ is closed if $\mathcal O\ne0$, by the argument in Step 2 of the proof of \cref{lem:extraction}. H\"older's inequality with the exponents $\frac n{n-1}$ and $n$ gives
+\[
+\frac1Z\bigl|\Tr\bigl(e^{-(\beta-T)H}\mathcal O\bigr)\bigr|\le Z^{\frac{n-1}n-1}\,\norm{\mathcal O}_n\le e^{TJ_*}\prod_i\abs{v_{P_i}}\ e^{-\int_0^TE(c^D(t))\,dt+\frac T4a(c_1)+g\eps T\abs G}.
+\]
+The $n$-th root has turned $e^{\beta J_*}$ into $e^{TJ_*}$. The sum over the data is the one of Step 3 in the proof of \cref{lem:extraction}, with one slab and $\abs G\le27\abs Q$. It gives at most $2e^{TJ_*}\lambda^{\abs Q}$. By \cref{lem:counting} and \eqref{eq:small}
+\[
+\mathbf P(\mathfrak A)\le2e^{TJ_*}\sum_{m'\ge m}(K\lambda)^{m'}\le2e^{2T_0J_*}e^{-m}.
+\]
+Since $\rho_\infty$ is the limit of $\rho_\beta$ for $\beta\to\infty$, the bound holds for $\beta=\infty$ as well. This proves \cref{thm:peierls}.\qed
+
+\section{Removal of small flux loops}\label{sec:cleaning}
+
+\subsection{Flux components}\label{sub:fluxcomponents}
+Let $\Phi$ be a closed set of plaquettes, that is, every unit cube has an even number of faces in $\Phi$. Two plaquettes of $\Phi$ are linked if they are faces of the same cube, and the connected components of $\Phi$ for this relation are its \emph{flux components}. Each of them is closed. \phantomsection\label{nt:Pflat}Let
+\[
+\Flat=\prod_p\frac{1+B_p}2
+\]
+be the projection on the vectors without flux. Charges are allowed in its range.
+
+The channel in the next lemma removes flux components with a bounded extent. It measures the flux in separate blocks and removes the loops inside a block, as in \cite{ZCRKE}. That eight shifted tilings are enough for every $L$ is used in \cite{Qian}.
+
+\begin{lemma}\label{lem:channel}
+Let $5\le u\le L/16$. There is a quantum channel $\Clean_u$ on the qubits with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item For every state $\rho$, $\Tr(\Flat\,\Clean_u(\rho))$ is at least the probability in $\rho$ that every flux component is contained in a box with at most $u-4$ vertices on each side.
+\item If $\sigma\in\SR_\ell$ then $\Clean_u(\sigma)\in\SR_{\ell+72u}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Tilings.} Divide $\Z/L\Z$ into arcs with at least $4u$ and at most $8u$ vertices, and call the pairs of neighboring vertices in different arcs the \emph{cuts}. Shift all cuts by $2u$ to obtain a second division. The distance between a cut of the first and a cut of the second division is at least $2u$, so an arc with at most $u$ vertices contains cuts of at most one of the two. For each of the three directions choose one of the two divisions. This gives $8$ tilings of the lattice by boxes (\cref{fig:tilings} shows two of them), and
+\begin{equation}\label{eq:tilings}
+\begin{gathered}
+\text{every box with at most $u$ vertices on each side is contained}\\
+\text{in a box of at least one of the $8$ tilings.}
+\end{gathered}
+\end{equation}
+
+\emph{One layer.} Consider one of the tilings and a box $C$ of it. Let $x$ be a set of plaquettes in $C$. Two plaquettes of $x$ are linked in $C$ if they are faces of a unit cube in $C$. A component of $x$ for this relation is called \emph{removable} if every unit cube of the lattice that has a face in the component is contained in $C$ and has an even number of faces in $x$. The unit cubes in $C$ and the plaquettes between two of them form a box of the dual lattice. A removable component is a cycle modulo $2$ in it, so it is the boundary of a set of plaquettes of this dual box. In other words, there is a set of edges $e$, each of which has its four adjacent unit cubes in $C$, such that the product of the $X_e$ over this set anticommutes with $B_p$ exactly for the $p$ in the component. Let $X_{\xi(x)}$ be the product of these operators over all removable components of $x$. Let $\Pi^C_x$ be the projection on the vectors for which $B_p=-1$ for $p\in x$ and $B_p=1$ for all other $p\subset C$. The layer is the channel
+\[
+\rho\mapsto\sum_{(x_C)}\Bigl(\prod_CX_{\xi(x_C)}\Pi^C_{x_C}\Bigr)\rho\Bigl(\prod_CX_{\xi(x_C)}\Pi^C_{x_C}\Bigr)^*.
+\]
+The operator $X_{\xi(x_C)}$ flips plaquettes in $C$ only. So the operators of different boxes commute. Let $\Clean_u$ be the composition of the $8$ layers.
+
+\emph{Proof of} (a). Suppose that the flux in the lattice is $\Phi$. If a flux component of $\Phi$ lies in a box $B_0$ with at most $u-4$ vertices on each side, then the unit cubes that have a face in it lie in $B_0^{+1}$, which is contained in a box $C$ of one of the tilings by \eqref{eq:tilings}. Then the component is a removable component of the set of flux plaquettes in $C$. Conversely, a removable component of this set is a flux component of $\Phi$, because all plaquettes that are linked to it lie in $C$. So a layer removes some flux components and does not change the others, and a component in a box with at most $u-4$ vertices on each side is removed in one of the $8$ layers. The measured operators commute with each other, and so the flux after the $8$ layers is a function of the flux before. This proves (a).
+
+\emph{Proof of} (b). \phantomsection\label{nt:ancilla}For each layer and each box $C$ we add a system with an orthonormal basis $\abs x\rangle$, where $x$ runs over the sets of plaquettes in $C$, in the state $\abs\varnothing\rangle$, and we attach it to an edge of $C$. Let $W_C$ be a unitary operator with
+\[
+W_C\,(\psi\otimes\abs\varnothing\rangle)=\sum_xX_{\xi(x)}\Pi^C_x\psi\otimes\abs x\rangle .
+\]
+We can take the unitary $\sum_x\Pi_x^C\otimes\tau_x$, where $\tau_x$ is the permutation $\abs y\rangle\mapsto\abs{x\mathbin\triangle y}\rangle$, followed by $\sum_xX_{\xi(x)}\otimes\abs x\rangle\langle x\rvert$. The operators $W_C$ for different $C$ commute, because $X_{\xi(x)}$ for $C$ commutes with $B_p$ for $p\not\subset C$. If we trace out the additional systems after the application of $\prod_CW_C$ we obtain the layer. The operator $W_C$ acts on edges of $\mathcal E(C^{+1})$, and $C^{+1}$ has at most $8u+2$ vertices on each side. So $\prod_CW_C$ has light cone $8u+1$, and the $8$ layers together have light cone at most $8(8u+1)\le72u$. If $\sigma$ comes from $U\Omega$, then $\Clean_u(\sigma)$ comes from the product of the $8$ layers and $U$, applied to $\Omega$ and the vectors $\abs\varnothing\rangle$. This carries over to convex combinations and limits.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_tilings.tex}
+\caption{Two of the tilings, in a plane section. The small box $B_0$ around a flux component (red) is cut by the solid tiling, and it lies inside a box of the dashed one. In this box the component is removed by $X_e$ on a membrane.}
+\label{fig:tilings}
+\end{figure}
+
+\subsection{Application to the thermal state}\label{sub:cleanthermal}
+\begin{lemma}\label{lem:cleanthermal}
+Under the assumptions of \cref{thm:peierls} let $5\le u\le L/16$. Then
+\begin{equation}\label{eq:largeflux}
+\begin{gathered}
+\text{the probability in $\rho_\beta$ that some flux component is not contained in a}\\
+\text{box with at most $u-4$ vertices on each side is at most }L^3C_*e^{-(u-4)/(2w)},
+\end{gathered}
+\end{equation}
+and $\Tr\bigl(\Flat\,\Clean_u(\rho_\beta)\bigr)\ge1-L^3C_*e^{-(u-4)/(2w)}$.
+\end{lemma}
+\begin{proof}
+Faces of a unit cube are assigned to cells that are equal or adjacent, so the cells of a flux component are contained in one excited cluster. If the cluster has $m$ cells and $2wm\le L/8$, then the corners of the plaquettes of the component lie in a box with at most $(2w-1)m+1\le2wm$ vertices on each side. So a component as in \eqref{eq:largeflux} lies in an excited cluster of more than $(u-4)/(2w)$ cells. We apply \cref{thm:peierls} to each of the at most $L^3$ cells. The second statement follows with \cref{lem:channel}(a).
+\end{proof}
+
+\section{States without flux}\label{sec:flat}
+
+In this section we consider the fermionic code.
+
+\subsection{One patch}\label{sub:patch}
+\begin{proposition}\label{prop:patch}
+\phantomsection\label{nt:Good}Let $\ell\ge1$, $k=\ell+1$ and $\Good=\prod_{p\subset B}\frac{1+B_p}2$ for a box $B$ with $4k+5$ vertices on each side, where $6k+5\le L$. Let $U$ have light cone $\ell$ and let $\Omega$ be a product vector as in \cref{sub:states}. Then
+\[
+\norm{\Good\,U\Omega}^2\le1-10^{-6}.
+\]
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{nt:dkap}Let $\psi=U\Omega$ and $\delta=\norm{(1-\Good)\psi}$. We assume that $\delta<10^{-3}$ and derive a contradiction.
+
+\emph{Paths.} \phantomsection\label{nt:paths}Let $D=2k+2$ and choose coordinates such that $B=[-D,D]\times[-D,D]\times[0,2D]$. Let
+\[
+a_0=(0,0,0),\quad a_1=(D,0,0),\quad a_2=(0,D,0),\quad a_3=(-D,0,0).
+\]
+For $i=1,2,3$ let $\gamma_i$ be the straight path from $a_0$ to $a_i$. Let $\gamma_{12}$ and $\gamma_{23}$ be the paths from $a_1$ to $a_2$ over the corner $(D,D,0)$ and from $a_2$ to $a_3$ over $(-D,D,0)$, and let $\gamma_{13}$ be the path from $a_1$ to $a_3$ over $(D,-D,0)$ and $(-D,-D,0)$, see \cref{fig:junction}. The distances between $\gamma_{12}$ and $\gamma_3$, between $\gamma_{23}$ and $\gamma_1$ and between $\gamma_{13}$ and $\gamma_2$ are $D>2k$.
+
+For a path $\gamma$ let $M_\gamma=U^*S_\gamma U$. \phantomsection\label{nt:Ngamma}The operator $S_e$ acts on edges with both ends at distance at most $1$ from an end of $e$. So $M_\gamma$ acts on edges in the set $N(\gamma)$ of all edges whose ends both have distance at most $k$ from $\gamma$. For disjoint sets $N(\gamma)$ and $N(\gamma')$ the vector $M_\gamma M_{\gamma'}\Omega$ is a product of a vector for $N(\gamma)$, a vector for $N(\gamma')$ and the vectors $\Omega_e$ of the other edges. We write $M_i=M_{\gamma_i}$ and $M_{ij}=M_{\gamma_{ij}}$.
+
+\emph{Step 1: change of paths.} Let $W$ and $W'$ be products of operators $S_e$ along paths in $B$ such that every vertex lies on an even number of the edges that occur in $W$ and $W'$, counted with multiplicity. Since $B$ has no nontrivial cycles, these edges together form the boundary modulo $2$ of a set of plaquettes in $B$, and \cref{lem:strings}(a) gives $W=\pm W'\prod B_p$ with $p\subset B$. Hence $W\Good=\pm W'\Good$, and
+\begin{equation}\label{eq:deform}
+\norm{W\psi\mp W'\psi}\le2\delta .
+\end{equation}
+
+\emph{Step 2: single strings.} \phantomsection\label{nt:phi}Let $\phi_{0i}=M_i\Omega$ and $\phi_{ij}=M_{ij}\Omega$. Let $\mathcal B_i$ be the set of the edges with both ends at distance at most $k$ from $a_i$. These four sets are disjoint. We claim that for each of the six pairs $i<j$ there is a unit vector $\tilde\phi_{ij}$ with $\norm{\phi_{ij}-\tilde\phi_{ij}}\le3\delta$ that is a product of a vector for the edges of $\mathcal B_i\cup\mathcal B_j$ and of the $\Omega_e$ for all other edges. Let $\gamma$ be the path from $a_i$ to $a_j$ above, and let $\gamma'$ be the path that goes from $a_i$ vertically up to the height $D$, then above $\gamma$ at this height, and then down to $a_j$. Since $D>2k$, an edge that lies in $N(\gamma)$ and in $N(\gamma')$ lies in $\mathcal B_i\cup\mathcal B_j$. For a set $\mathcal E'$ of edges let $\Pi_{\mathcal E'}$ be the projection on the vectors that have the factor $\Omega_e$ for all $e\in\mathcal E'$. The vector $M_\gamma\Omega$ is in the range of $\Pi_{\mathcal E\setminus N(\gamma)}$ and $M_{\gamma'}\Omega$ in the range of $\Pi_{\mathcal E\setminus N(\gamma')}$. By \eqref{eq:deform} the distance between $M_\gamma\Omega$ and $\pm M_{\gamma'}\Omega$ is at most $2\delta$, so
+\[
+\norm{(1-\Pi)\phi_{ij}}\le2\delta,\qquad\Pi=\Pi_{\mathcal E\setminus(\mathcal B_i\cup\mathcal B_j)},
+\]
+because $\mathcal E\setminus(\mathcal B_i\cup\mathcal B_j)\subset(\mathcal E\setminus N(\gamma))\cup(\mathcal E\setminus N(\gamma'))$, and so $\Pi\ge\Pi_{\mathcal E\setminus N(\gamma')}\Pi_{\mathcal E\setminus N(\gamma)}$. We take $\tilde\phi_{ij}=\Pi\phi_{ij}/\norm{\Pi\phi_{ij}}$. Then $\norm{\phi_{ij}-\tilde\phi_{ij}}^2=2-2\sqrt{1-\norm{(1-\Pi)\phi_{ij}}^2}\le2(2\delta)^2\le(3\delta)^2$.
+
+\emph{Step 3: three strings.} Let $\chi=M_3M_2M_1\Omega$. By \cref{lem:strings}(b) also $\chi=M_2M_1M_3\Omega=M_1M_3M_2\Omega$. In the first expression we replace $S_{\gamma_2}S_{\gamma_1}$ by $S_{\gamma_{12}}$ with \eqref{eq:deform}, in the second $S_{\gamma_1}S_{\gamma_3}$ by $S_{\gamma_{13}}$ and in the third $S_{\gamma_3}S_{\gamma_2}$ by $S_{\gamma_{23}}$. Since the operators on the left of them are unitary, $\chi$ has distance at most $2\delta$ from $\pm M_3M_{12}\Omega$, $\pm M_2M_{13}\Omega$ and $\pm M_1M_{23}\Omega$. These are product vectors because the paths are far from each other. With Step 2,
+\begin{equation}\label{eq:threepairings}
+\norm{\chi\mp\tilde\phi_{03}\otimes\tilde\phi_{12}}\le8\delta,\quad\norm{\chi\mp\tilde\phi_{02}\otimes\tilde\phi_{13}}\le8\delta,\quad\norm{\chi\mp\tilde\phi_{01}\otimes\tilde\phi_{23}}\le8\delta,
+\end{equation}
+where we leave out the factors $\Omega_e$ of the edges outside $\mathcal B_0\cup\dots\cup\mathcal B_3$.
+
+\emph{Step 4: all pairs are nearly products.} Let $\theta=\tilde\phi_{01}\otimes\tilde\phi_{23}$ and $\theta'=\tilde\phi_{02}\otimes\tilde\phi_{13}$. By \eqref{eq:threepairings} the distance of $\theta$ and $\pm\theta'$ is at most $16\delta$, so the trace norm of the difference of the two pure states is at most $32\delta$. We take the partial trace over $\mathcal B_2\cup\mathcal B_3$. The state of $\theta$ becomes the pure state of $\tilde\phi_{01}$, and the state of $\theta'$ becomes a product $\rho_0\otimes\rho_1$ of states of $\mathcal B_0$ and $\mathcal B_1$. Hence $\langle\tilde\phi_{01},(\rho_0\otimes\rho_1)\tilde\phi_{01}\rangle\ge1-16\delta$. The spectral decompositions of $\rho_0$ and $\rho_1$ give unit vectors $\alpha_0$ and $\alpha_1$ with $\abs{\langle\tilde\phi_{01},\alpha_0\otimes\alpha_1\rangle}^2\ge1-16\delta$. In the same way there are $\alpha_2$ and $\alpha_3$ with $\abs{\langle\tilde\phi_{23},\alpha_2\otimes\alpha_3\rangle}^2\ge1-16\delta$. \phantomsection\label{nt:alpha}So for $\alpha=\alpha_0\otimes\alpha_1\otimes\alpha_2\otimes\alpha_3$ and a suitable number $z$ with $\abs z=1$,
+\[
+\norm{\theta-z\alpha}^2\le2-2(1-16\delta)=32\delta .
+\]
+\phantomsection\label{nt:kappa}Let $\kappa=16\delta+\sqrt{32\delta}$. By \eqref{eq:threepairings} the vectors $\tilde\phi_{02}\otimes\tilde\phi_{13}$, $\tilde\phi_{03}\otimes\tilde\phi_{12}$ and $\tilde\phi_{01}\otimes\tilde\phi_{23}$ have distance at most $\kappa$ from multiples of $\alpha$ with absolute value $1$. So their overlaps with $\alpha$ are at least $1-\kappa^2/2$ in absolute value. An overlap is a product of two numbers in $[0,1]$, one for each pair, and both are at least $1-\kappa^2/2$. Therefore, for all six pairs $i<j$, there are numbers $z_{ij}$ with $\abs{z_{ij}}=1$ and
+\begin{equation}\label{eq:pairs}
+\norm{\tilde\phi_{ij}-z_{ij}\,\alpha_i\otimes\alpha_j}\le\kappa,\qquad\norm{\phi_{ij}-z_{ij}\,\alpha_i\otimes\alpha_j}\le\kappa+3\delta=:\kappa' .
+\end{equation}
+
+\emph{Step 5: the order of the strings.} Let $u_i$ be a unitary operator on the edges of $\mathcal B_i$ that maps the vector $\Omega$ of these edges to $\alpha_i$. Then \eqref{eq:pairs} says
+\begin{equation}\label{eq:ui}
+\norm{M_i\Omega-z_{0i}\,u_0u_i\Omega}\le\kappa',\qquad\norm{M_{ij}\Omega-z_{ij}\,u_iu_j\Omega}\le\kappa'\quad(1\le i<j).
+\end{equation}
+The operator $M_i$ commutes with $u_j$ for $j\ne0,i$, because $N(\gamma_i)$ and $\mathcal B_j$ are disjoint. We first compute $M_2u_0\Omega$. By \eqref{eq:ui} and \eqref{eq:deform}, with a sign $\pm$ that depends on the paths only,
+\[
+u_1M_2u_0\Omega=M_2u_0u_1\Omega\approx z_{01}^{-1}M_2M_1\Omega\approx\pm z_{01}^{-1}M_{12}\Omega\approx\pm z_{01}^{-1}z_{12}\,u_1u_2\Omega,
+\]
+where the errors are $\kappa'$, $2\delta$ and $\kappa'$. So there is a number $\mu$ with $\abs\mu=1$ and
+\begin{equation}\label{eq:mu}
+\norm{M_2u_0\Omega-\mu\,u_2\Omega}\le2\kappa'+2\delta .
+\end{equation}
+Now we apply the three strings in the two orders. On the one hand,
+\[
+M_3M_2M_1\Omega\approx z_{01}M_3M_2u_0u_1\Omega=z_{01}u_1M_3M_2u_0\Omega\approx z_{01}\mu\,u_1u_2M_3\Omega\approx z_{01}\mu z_{03}\,u_0u_1u_2u_3\Omega .
+\]
+By \eqref{eq:ui} and \eqref{eq:mu} the total error is at most $4\kappa'+2\delta$. On the other hand,
+\[
+M_1M_2M_3\Omega\approx z_{03}M_1M_2u_0u_3\Omega=z_{03}u_3M_1M_2u_0\Omega\approx z_{03}\mu\,u_2u_3M_1\Omega\approx z_{03}\mu z_{01}\,u_0u_1u_2u_3\Omega,
+\]
+again with an error of at most $4\kappa'+2\delta$. The two results are the same. Hence
+\[
+\norm{M_3M_2M_1\Omega-M_1M_2M_3\Omega}\le8\kappa'+4\delta .
+\]
+For $\delta<10^{-3}$ we have $\kappa'<0.016+0.179+0.003=0.198$, and the right side is less than $1.6$. But $M_3M_2M_1=-M_1M_2M_3$ by \cref{lem:strings}(b), so the left side is $2$. This is a contradiction. So $\delta\ge10^{-3}$ and $\norm{\Good\psi}^2=1-\delta^2\le1-10^{-6}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_junction.tex}
+\caption{The paths in the proof of \cref{prop:patch}, seen from above. The three strings $\gamma_1,\gamma_2,\gamma_3$ start at $a_0$. On vectors without flux the product of two of them can be replaced by a string that avoids $a_0$ and the third one. The gray disks are the sets $\mathcal B_i$.}
+\label{fig:junction}
+\end{figure}
+
+Step 5 uses the vectors for the ends of the strings as if there were a local operator that creates a single charge. The exchange statistics of such charges would be trivial, and the relation \eqref{eq:threestrings} excludes this. In the bosonic code the products in both orders are equal and there is no contradiction. This is necessary, because a product state without flux exists in the bosonic code: all qubits in the eigenvector $Z_e=1$.
+
+\subsection{Many patches}\label{sub:patches}
+\begin{proposition}\label{prop:flat}
+Let $\ell\ge1$ and $k=\ell+1$ with $9k\le L$. For every $\sigma\in\SR_\ell$
+\[
+\Tr(\Flat\sigma)\le\exp\bigl(-10^{-6}\lfloor L/(9k)\rfloor^3\bigr).
+\]
+\end{proposition}
+\begin{proof}
+It is enough to consider a state $\sigma$ that comes from one vector $U\Omega$. Since $k\ge2$, we have $6k+5\le9k$. We choose $J=\lfloor L/(9k)\rfloor^3$ disjoint boxes with $6k+5$ vertices on each side (\cref{fig:patches}). Let $B_j$ be the box with $4k+5$ vertices on each side in the middle of the $j$-th one, and let $\Good_j$ be the projection of \cref{prop:patch} for $B_j$. Then $\Flat\le\prod_j\Good_j$. The operator $\Good_j$ acts on edges of $\mathcal E(B_j^{+1})$, so $U^*\Good_jU$ acts on edges of $\mathcal E(B_j^{+k})$, and these sets are disjoint. Since $\Omega$ is a product vector,
+\[
+\Tr(\Flat\sigma)\le\Bigl\langle\Omega,\prod_jU^*\Good_jU\,\Omega\Bigr\rangle=\prod_j\norm{\Good_jU\Omega}^2\le(1-10^{-6})^J.\qedhere
+\]
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_patches.tex}
+\caption{The patches in the proof of \cref{prop:flat}. In a state of light cone $\ell$ the results of the measurements in different patches (dark) are independent, because their light cones (light) do not meet. In each patch the probability of zero flux is at most $1-10^{-6}$.}
+\label{fig:patches}
+\end{figure}
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{sub:proofmain}
+Let $5\le u\le L/16$ and $\sigma\in\SR_\ell$. A channel does not increase $D$, and $D(\rho,\sigma)\ge\Tr(\Flat\rho)-\Tr(\Flat\sigma)$ for all states. So by \cref{lem:channel,lem:cleanthermal,prop:flat}
+\begin{align}
+D(\rho_\beta,\sigma)&\ge\Tr\bigl(\Flat\,\Clean_u(\rho_\beta)\bigr)-\Tr\bigl(\Flat\,\Clean_u(\sigma)\bigr)\notag\\
+&\ge1-L^3C_*e^{-(u-4)/(2w)}-\exp\bigl(-10^{-6}\lfloor L/(9k)\rfloor^3\bigr),\qquad k=\ell+72u+1,\label{eq:final}
+\end{align}
+if $9k\le L$. Let $c_1=\frac1{20}$.
+
+For the first statement let $u=\lceil L^{3/4}\rceil$. If $\ell\le c_1L$ and $L$ is large, then $9k\le L$ and $\lfloor L/(9k)\rfloor\ge L/(18k)$. Since $k\le74\max\{\ell,u\}$, the last exponent in \eqref{eq:final} is at most $-c\min\{(L/\ell)^3,(L/u)^3\}$ with a number $c>0$, and $(L/u)^3\ge\frac18L^{3/4}$. The second term is at most $CL^3e^{-L^{3/4}/(2w)}$. This proves \eqref{eq:main} for $\ell\le c_1L$. If $\ell>c_1L$, then the minimum in \eqref{eq:main} is at most $c_1^{-3}$, and \eqref{eq:main} is trivial if $C\ge e^{cc_1^{-3}}$.
+
+For the second statement let $\ell\le c_1L$ and $u=\lfloor L/2000\rfloor$. For large $L$ we have $9k\le L$, and the last term in \eqref{eq:final} is at most $1-\frac12\cdot10^{-6}$ since $\lfloor L/(9k)\rfloor\ge1$. The second term tends to $0$. So $D(\rho_\beta,\sigma)\ge10^{-7}$ for $L\ge L_0$. All estimates hold for $\beta=\infty$ too.\qed
+
+\section{Three classical bits}\label{sec:memory}
+
+We prove \cref{thm:memory}. Both codes are allowed, and $T_0\le\beta\le cL$ with a small $c$ that is chosen below. We assume that $L$ is large.
+
+\subsection{Corrected signs}\label{sub:corrected}
+\phantomsection\label{nt:W}For $i=1,2,3$ let $\lambda_i$ be the line through $v_0$ in the direction $i$, and let $W_i=S_{\lambda_i}$ in the bosonic code, and in the fermionic code if $L$ is even. If $L$ is odd, let $W_i=i\,S_{\lambda_i}$ in the fermionic code, with the imaginary unit as a factor. Every edge that is not in $\lambda_i$ is adjacent to $0$ or $2$ edges of $\lambda_i$, and an edge of $\lambda_i$ is adjacent to $2$ others. So $W_i$ commutes with all $S_e$, and therefore with all checks and with $W_j$. Reversing the order of the $L$ factors of $S_{\lambda_i}$ gives the sign $(-1)^L$ in the fermionic code. So $W_i=W_i^*$ and $W_i^2=1$.
+
+Let $u_0=\lfloor L/4\rfloor$. We call a configuration \emph{good} if each of its flux components is contained in a box with at most $u_0$ vertices on each side. \phantomsection\label{nt:mi}Let $\Gamma$ be a flux component of a good configuration, and let $B$ be a box with at most $L/2$ vertices on each side that contains $\Gamma$. As in the proof of \cref{lem:channel} there is a set $\xi(\Gamma)$ of edges in $\mathcal E(B^{+1})$ such that $\prod_{e\in\xi(\Gamma)}X_e$ anticommutes with $B_p$ exactly for $p\in\Gamma$. Let $m_i(\Gamma)$ be the parity of $\abs{\xi(\Gamma)\cap\lambda_i}$. It does not depend on the choice of $B$ and $\xi(\Gamma)$. It is enough to compare a box $B$ with a box that contains $\Gamma$ and has at most $u_0$ vertices on each side. The product of the two operators acts on edges of a box with at most $\frac L2+u_0+2\le L-3$ vertices on each side and commutes with all checks. By \cref{lem:generation} it is a product of checks, and it commutes with $W_i$. Since $W_i$ acts with $Z$ exactly on the edges of $\lambda_i$, this means that the parities agree. For a good configuration $c$ let $m_i(c)$ be the sum of the $m_i(\Gamma)$ over its flux components modulo $2$. \phantomsection\label{nt:Theta}For $\tau\in\{1,-1\}^3$ let
+\begin{equation}\label{eq:Theta}
+\Theta_\tau=\sum_{c\text{ good}}\Pi_c\prod_{i=1}^3\frac{1+\tau_i(-1)^{m_i(c)}W_i}2 .
+\end{equation}
+These are projections that commute with all checks. \phantomsection\label{nt:Pgood}They are orthogonal to each other, and $\sum_\tau\Theta_\tau$ is the projection $\Pi^{\mathrm g}$ on the good configurations.
+
+\begin{lemma}\label{lem:sector}
+Let $B$ be a box with at most $L/2$ vertices on each side, let $P$ be a Pauli operator on the edges of $\mathcal E(B)$, and let $c_1$ and $c_2=c_1+\partial P$ be good configurations. Suppose that every flux component of $c_1$ that is not a flux component of $c_2$ is contained in $B$, and the same with $c_1$ and $c_2$ exchanged. Then
+\[
+P\,W_i=(-1)^{m_i(c_1)+m_i(c_2)}\,W_i\,P\qquad(i=1,2,3).
+\]
+\end{lemma}
+\begin{proof}
+Let $X$ be the product of the operators $\prod_{e\in\xi(\Gamma)}X_e$ over all flux components $\Gamma$ that belong to one of $c_1$ and $c_2$ only. We can choose the $\xi(\Gamma)$ in $\mathcal E(B^{+1})$. The operator $PX$ commutes with all $B_p$. It anticommutes with an even number of the $A_v$ by \eqref{eq:relations}, and these $v$ lie in $B$. We connect them in pairs by paths in $B$ and multiply $PX$ by the operators $S_\gamma$ of these paths. The result acts on edges of $\mathcal E(B^{+1})$ and commutes with all checks. By \cref{lem:generation} it is a product of checks up to a factor, so it commutes with $W_i$. Since $W_i$ commutes with all $S_e$, it commutes with $PX$, and $X W_i=(-1)^{m_i(c_1)+m_i(c_2)}W_iX$.
+\end{proof}
+
+\subsection{Extraction with two projections}\label{sub:extraction2}
+We now use histories for $H$ and not for $H_0'+V$. They are defined as in \cref{sub:histories} with $R=\varnothing$, and with the energy $E(c(t))+J_*\mathbf 1[A_{v_0}=-1\text{ at time }t]$ in the weight. Pieces are defined as before. Let $0\le t_0<\beta$ and let $\Theta$ and $\Theta'$ be projections that commute with all checks. The Dyson series gives
+\begin{gather}
+\Tr\bigl(\Theta\,e^{-(\beta-t_0)H}\,\Theta'e^{-t_0H}\bigr)=\int w^{\Theta,\Theta'}(h)\,dh,\label{eq:dyson2}\\
+w^{\Theta,\Theta'}(h)=\prod_i(-v_{P_i})\ e^{-\int_0^\beta E}\ \Tr\bigl(\Theta\,P_m\cdots P_{j+1}\,\Theta'\,P_j\cdots P_1\Pi_{c(0)}\bigr),\notag
+\end{gather}
+where $j$ is the number of the $i$ with $t_i<t_0$ and $E$ stands for the energy just defined. The weight vanishes unless $c(\beta)=c(0)$, because $\Theta$ and $\Theta'$ commute with the checks. So \cref{lem:pieces} holds as before.
+
+\begin{lemma}\label{lem:extraction2}
+Let $\mathcal Q$ be as in \cref{sub:extraction} and let $\varphi$ be a function of the data on $\mathcal Q$ with $\abs\varphi\le1$. Then
+\[
+\Bigl|\int_{\{h:\ \text{every $Y\in\mathcal Q$ is a piece of $h$}\}}\varphi\,w^{\Theta,\Theta'}(h)\,dh\Bigr|\le2^ne^{\beta J_*}\,\lambda^{\abs{\mathcal Q}}\,\Tr e^{-\beta H}.
+\]
+\end{lemma}
+\begin{proof}
+We follow the proof of \cref{lem:extraction} with $R=\varnothing$. In every slab in which the cell of $v_0$ belongs to $Q_k$ we add to the data the value of $A_{v_0}$ at the beginning of the slab. This gives at most the factor $2^n$. The term at $v_0$ is treated as in \cref{sec:peierls}, and \eqref{eq:normO} holds for every slab. The projection $\Theta$ is multiplied to one of the operators $\mathcal O_k$ and does not increase its norm. If $t_0$ is inside the $k$-th slab, we write $\mathcal O_k$ as a product of two operators for the times before and after $t_0$, of lengths $T'$ and $T''$ with $T'+T''=T$, and put $\Theta'$ between them. The first of them contains the projection $\Pi^{c_k}_{G_k}$ and the second one the projection for the configuration at the time $t_0$. These projections are conjugate by the product of the $P_{i_j}$ with $t_{i_j}<t_0$, which commutes with $H_k^{\rm out}+N'$. H\"older's inequality with the exponents $\beta/T'$ and $\beta/T''$ for the two factors and $\beta/T$ for the other slabs gives the same bound, since $\norm{\Pi e^{-T'(H_k^{\rm out}+N')}}_{\beta/T'}=(\Tr\Pi e^{-\beta(H_k^{\rm out}+N')})^{T'/\beta}$. By \cref{prop:static} we can put $F=1$, and $Z_\varnothing(0)\le e^{\beta J_*}\Tr e^{-\beta H}$ by \eqref{eq:freecheck}.
+\end{proof}
+
+As in \cref{sec:static}, by \cref{lem:counting} and \eqref{eq:small}, the sum of $2\lambda^{\abs Y}$ over all large sets $Y$, that is, over those with $\abs Y\ge\ell_L/8$, is at most $4n\ell_L^3\,200^{-\ell_L/8}$. We choose the number $c$ in $\beta\le cL$ so small that, with constants $c',C'>0$ that depend on $r$ and $J_*$,
+\begin{equation}\label{eq:largepieces}
+2^ne^{\beta J_*}\Bigl(\exp\Bigl(\sum_{Y\text{ large}}2\lambda^{\abs Y}\Bigr)-1\Bigr)\le C'e^{-c'L}\qquad(\beta\le cL).
+\end{equation}
+
+\subsection{Proof of part (a)}\label{sub:parta}
+Let $M$ be the product of the $X_e$ over all edges $e$ from a vertex with $x_i=0$ to a vertex with $x_i=1$. It commutes with all $A_v$, and with all $B_p$ because a plaquette contains $0$ or $2$ of these edges. It anticommutes with $W_i$ and commutes with $W_j$ for $j\ne i$. So $M^*\Theta_\tau M=\Theta_{\tau'}$, where $\tau'$ arises from $\tau$ by a change of the $i$-th sign. Let $M^*PM=\sigma(P)P$. As in \eqref{eq:conjugation} and \eqref{eq:signs}
+\[
+\Tr(\Theta_\tau e^{-\beta H})-\Tr(\Theta_{\tau'}e^{-\beta H})=\int w^{\Theta_{\tau'},1}(h)\Bigl(\prod_Y\sigma(P_Y)-1\Bigr)dh .
+\]
+If $Y$ is not large, then $P_Y$ is a product of checks by the proof of \cref{lem:sign}, and $\sigma(P_Y)=1$. We expand the product of the signs as in \cref{sub:nowinding}, where now $\mathcal Q$ consists of large pieces, and use \cref{lem:extraction2} and \eqref{eq:largepieces}. This shows that the difference is at most $C'e^{-c'L}\Tr e^{-\beta H}$ in absolute value. The numbers $\Tr(\rho_\beta\Theta_\tau)$ for the $8$ values of $\tau$ therefore differ by at most $3C'e^{-c'L}$. Their sum is the probability of a good configuration, which is at least $1-Ce^{-cL}$ by \eqref{eq:largeflux} with $u-4=\lfloor L/20\rfloor$. This proves (a).
+
+\subsection{Proof of part (b) at time zero}\label{sub:partb0}
+Let $p_\tau=\Tr(\rho_\beta\Theta_\tau)$. By (a) we can assume $p_\tau\ge\frac1{10}$. We claim that
+\begin{equation}\label{eq:half}
+0\le\Tr\bigl(\Theta_{\tau'}\,\rho_\beta^{1/2}\,\Theta_\tau\,\rho_\beta^{1/2}\bigr)\le C'e^{-c'L}\qquad(\tau'\ne\tau).
+\end{equation}
+Up to the factor $1/\Tr e^{-\beta H}$ this is \eqref{eq:dyson2} with $t_0=\beta/2$, $\Theta=\Theta_{\tau'}$ and $\Theta'=\Theta_\tau$.
+
+Consider a history without large pieces. We show that its weight is $0$. For $0\le t\le\beta$ let $c_Y(t)$ be as in \cref{sub:blocks}. Since the cells of a flux component are connected, every flux component of $c(t)$ belongs to one piece $Y$. It lies in $B(Y)^{+1}$, whose sides have at most $(2w-1)\abs Y+2\le\frac L4-\frac L{8w}+2$ vertices. For large $L$ this is at most $u_0$, and so all $c(t)$ are good. Let $P'_Y$ be the product of the $P_i$ in $Y$ with $t_i<\beta/2$. This is a Pauli operator on the edges of $\mathcal E(B(Y)^{+1})$. By \cref{lem:sector}, applied to $c_Y(0)$ and $c_Y(\beta/2)$, it satisfies $P'_YW_i=\pm W_iP'_Y$ with the sign $(-1)^{m_i(c_Y(0))+m_i(c_Y(\beta/2))}$. We multiply over all pieces. Since $m_i(c(t))=\sum_Ym_i(c_Y(t))$ modulo $2$,
+\[
+P_j\cdots P_1\,\Pi_{c(0)}\Theta_{\tau'}=\Theta_{\tau'}\,P_j\cdots P_1\,\Pi_{c(0)} .
+\]
+So the product $\Theta_\tau P_j\cdots P_1\Pi_{c(0)}\Theta_{\tau'}$ contains $\Theta_\tau\Theta_{\tau'}=0$, and by the cyclicity of the trace the weight vanishes.
+
+So every history that contributes to \eqref{eq:half} has at least one large piece. We write $1=-\sum_{\mathcal Q}(-1)^{\#\mathcal Q}$, where $\mathcal Q$ runs over the nonempty sets of large pieces of the history, and use \cref{lem:extraction2} and \eqref{eq:largepieces}. This proves \eqref{eq:half}. \Cref{fig:memory} illustrates the argument.
+
+The sum of $\Tr(\Theta_{\tau'}\rho_\beta^{1/2}\Theta_\tau\rho_\beta^{1/2})$ over all $\tau'$ is $p_\tau-\Tr((1-\Pi^{\mathrm g})\rho_\beta^{1/2}\Theta_\tau\rho_\beta^{1/2})\ge p_\tau-\Tr((1-\Pi^{\mathrm g})\rho_\beta)$. With \eqref{eq:largeflux} and \eqref{eq:half} we obtain
+\begin{equation}\label{eq:timezero}
+\Tr(\Theta_\tau\rho^\tau)\ge1-Ce^{-cL}.
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_memory.tex}
+\caption{Imaginary time evolution between two sectors. Small pieces do not change the corrected signs. A history that starts in the sector $\tau$ and is in the sector $\tau'$ half a period later contains a piece that extends over a distance of order $L$.}
+\label{fig:memory}
+\end{figure}
+
+\subsection{Proof of part (b) for positive times}\label{sub:partbt}
+Let $\omega_t=e^{t\mathcal L}(\rho^\tau)$. Since $\Theta_\tau\le1$, we have $\rho^\tau\le\rho_\beta/p_\tau\le10\rho_\beta$. The channel $e^{t\mathcal L}$ preserves positivity and $\rho_\beta$, so
+\begin{equation}\label{eq:domination}
+\omega_t\le10\,\rho_\beta\qquad(t\ge0).
+\end{equation}
+\phantomsection\label{nt:good1}Let $\Pi^{1}$ be the projection on the configurations whose flux components are contained in boxes with at most $L/20$ vertices on each side. By \eqref{eq:domination}, \eqref{eq:largeflux} and the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:good1}
+\norm{(1-\Pi^1)\omega_t}_1\le\bigl(\Tr(1-\Pi^1)\omega_t\bigr)^{1/2}\le\bigl(10\Tr(1-\Pi^1)\rho_\beta\bigr)^{1/2}\le Ce^{-cL}.
+\end{equation}
+
+Let $A$ be an operator on the edges of a cube $B_1$ with $r_1+1$ vertices on each side. We claim that
+\begin{equation}\label{eq:localoperator}
+[\Theta_\tau,A]\,\Pi^1=0 .
+\end{equation}
+It is enough to show this for a Pauli operator $A=P$ and for $\Pi_{c_1}$ instead of $\Pi^1$, where $c_1$ is a configuration as in the definition of $\Pi^1$. Let $c_2=c_1+\partial P$. The plaquettes in $\partial P$ lie in $B_1^{+1}$. A flux component of $c_1$ that is not a flux component of $c_2$ contains a plaquette that is a face of a unit cube which also has a face in $\partial P$. So it meets $B_1^{+2}$. A flux component of $c_2$ that is not one of $c_1$ consists of plaquettes in $\partial P$ and of parts of such components. All of them lie in a box $B$ with at most $\frac L{10}+r_1+5\le u_0$ vertices on each side. So $c_2$ is good, and \cref{lem:sector} shows that $P$ maps the range of $\Pi_{c_1}\Theta_{\tau'}$ into the range of $\Theta_{\tau'}$ for every $\tau'$. Since the $\Pi_{c_1}\Theta_{\tau'}$ add up to $\Pi_{c_1}$, this gives $\Theta_\tau P\Pi_{c_1}=P\Theta_\tau\Pi_{c_1}$, which is \eqref{eq:localoperator}.
+
+Now let $f(t)=\Tr(\Theta_\tau\omega_t)$. By the definition of $\mathcal L$ and the cyclicity of the trace,
+\begin{equation}\label{eq:derivative}
+f'(t)=\sum_x i\Tr\bigl([h_x,\Theta_\tau]\,\omega_t\bigr)+\sum_j\re\Tr\bigl(L_j^*[\Theta_\tau,L_j]\,\omega_t\bigr).
+\end{equation}
+Here we used $L^*\Theta L-\frac12(L^*L\Theta+\Theta L^*L)=\frac12\bigl(L^*[\Theta,L]+(L^*[\Theta,L])^*\bigr)$. By \eqref{eq:localoperator} we can replace $\omega_t$ in every term by $(1-\Pi^1)\omega_t$. With \eqref{eq:good1}
+\[
+\abs{f'(t)}\le\Bigl(\sum_x2\norm{h_x}+\sum_j2\norm{L_j}^2\Bigr)Ce^{-cL}\le2C\nu e^{-cL}.
+\]
+Together with \eqref{eq:timezero} this proves (b).\qed
+
+\begin{remark}\label{rem:quantum}
+For $V=0$ the bosonic code at low temperature is a classical loop gas, and its order is classical \cite{ZCRKE,YLKR}. \Cref{thm:memory} shows that this order remains for small $V$. \Cref{thm:memory} is about classical bits. The operators $M$ in \cref{sub:parta} anticommute with the $W_i$, and their signs change when a pair of charges is created, moved around the torus and annihilated. At positive temperature the density of the charges is positive. In \cite{ZCRKE} the fermionic code at positive temperature is described as a classical memory too.
+\end{remark}
+
+\section{Numerical checks}\label{sec:numerics}
+
+The proofs do not use a computation. This section has four tests of statements that they contain.
+
+\subsection{The algebra of the checks}\label{sub:numalg}
+For $L=5$ we represent all $S_e$, $A_v$ and $B_p$ by vectors over the field with two elements, together with their signs. For both codes the program confirms the commutation rules of \cref{sec:codes}, the relations \eqref{eq:relations} with their signs, and the number $3L^3-3$ of independent checks. In the fermionic code $B_p$ acts on $8$ or $10$ edges for our choice of the sets $F(e)$. For three strings of two edges that leave one vertex in the three coordinate directions, the products in the two orders in \eqref{eq:threestrings} differ by the sign $-1$ in the fermionic code and are equal in the bosonic code. We also compare \cref{lem:generation} with a rank computation. In a box with $2$, $3$ or $4$ vertices on each side, every Pauli operator that commutes with all checks is a product of checks near the box. Finally, the short strings of \cite{ZCRKE} have the form \eqref{eq:Se} after multiplication by star operators, as \cref{rem:zhou} says.
+
+\subsection{Frozen partition functions in a solvable case}\label{sub:numenergy}
+Let all couplings be $1$ and let $V=h\sum_eS_e$. This perturbation moves the charges and commutes with all plaquettes. In the fermionic code the charges are then free fermions. For fixed values of the plaquettes there are signs $u_e$ and a Hermitian matrix $T$ on the vertices with entries $\pm iu_e$ between neighbours, and if $\tau_1,\dots,\tau_{L^3}$ are its eigenvalues, the partition function for this flux configuration is
+\begin{equation}\label{eq:freefermion}
+\frac12e^{-\beta E}\Bigl(\prod_j2\cosh(\beta\omega_j)+\prod_j2\sinh(\beta\omega_j)\Bigr)e^{-\beta L^3/2},\qquad \omega_j=\frac{h\tau_j+\sqrt{h^2\tau_j^2+1}}2,
+\end{equation}
+where $E$ is the energy of the fluxes. This follows from the representation of the $A_v$ and the $S_e$ by Majorana operators as in \cite{CK}.
+
+Let $Z(\Gamma)$ be the value of \eqref{eq:freefermion} for a flux loop $\Gamma$ that bounds a square of side $s$, and let
+\[
+\delta_\beta(\Gamma)=-\frac1\beta\ln\frac{Z(\Gamma)}{Z(\emptyset)}-4s .
+\]
+So $\delta_\beta(\Gamma)$ is the change of the free energy of the loop that is caused by the motion of the charges. \Cref{prop:static} says that such a change is at least $-\frac14$ for each cell, uniformly in $\beta$. \Cref{fig:loopenergy} shows $-\delta_\beta(\Gamma)/(4s)$ for $L=8$. The change $\delta_\beta(\Gamma)$ is negative and small. Divided by $4s$ it is nearly the same for all $s$, and it converges as $\beta\to\infty$. The limit can be compared with perturbation theory. By \eqref{eq:freefermion} the ground state energy without the term $E$ is $\sum_j(\frac12-\omega_j)=-\frac{h^2}4\Tr T^2+\frac{h^4}{16}\Tr T^4+O(h^6)$ for fixed $L$, because $\Tr T=0$. The fluxes do not change $\Tr T^2$. There are eight closed walks of four steps around a plaquette, and a flux changes the contribution of each of them to $\Tr T^4$ from $1$ to $-1$. So $\delta_\infty(\Gamma)=-4sh^4+O(h^6)$, see \cref{fig:order4}. \Cref{fig:pair} shows the interaction of two parallel loops with $s=2$ at the distance $d$. It is below $10^{-5}$ for $d\ge2$. This agrees with the picture in \cref{sec:pieces} that only connected pieces of the history see the fluxes.
+
+\begin{figure}[t]
+\centering
+\input{figs/num_energy}
+\caption{The change $\delta_\beta(\Gamma)$ of the free energy of a square flux loop of side $s$, divided by its length $4s$ and with the opposite sign, for $V=h\sum_eS_e$ on the lattice with $L=8$. The curves for $s=2,3,4$ and the same $h$ nearly coincide.}
+\label{fig:loopenergy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{figs/num_order4}
+\caption{The limit of the curves in \cref{fig:loopenergy} for $\beta\to\infty$, divided by $h^4$, with the loop of side $s=1$ added, which passes through the four plaquettes at one edge. Perturbation theory of fourth order gives the value $1$ at $h=0$.}
+\label{fig:order4}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{figs/num_pair}
+\caption{The absolute value of the interaction $\delta_\beta(\Gamma\cup\Gamma')-\delta_\beta(\Gamma)-\delta_\beta(\Gamma')$ of two parallel square loops of side $2$ at the distance $d$, for $L=8$ and $h=0.2$.}
+\label{fig:pair}
+\end{figure}
+
+\subsection{Sizes of flux components}\label{sub:numclusters}
+Now let $V=-h\sum_eX_e$ and let all couplings be $1$. In both codes $X_e$ commutes with the stars and changes the signs of the four plaquettes at $e$, so the law of the fluxes is the same for the two codes up to the constraint on the charges, which are conserved. This is the lattice gauge theory with the group $\Z/2\Z$ in an external field, and its path integral has positive weights. We simulate it with a heat bath algorithm, with a time step $0.1$. \Cref{fig:clusters} shows the probability that a given plaquette lies in a flux component with at least $m$ plaquettes. It decays exponentially in $m$, and for $h=0.2$ the curves for different temperatures are close to each other. This is the behaviour in \cref{thm:peierls}. In second order of perturbation theory the density of the fluxes in the ground state is $h^2/4$. For $h=0.2$ the simulation gives the densities $0.0103(2)$, $0.0109(3)$ and $0.0101(2)$ at $\beta=2.5$, $4$ and $8$. For $h=0.4$ it gives $0.0458(10)$, $0.0457(8)$ and $0.0437(4)$, and $h^2/4$ is $0.04$.
+
+\begin{figure}[t]
+\centering
+\input{figs/num_clusters}
+\caption{The probability that a given plaquette has the value $-1$ and lies in a component of at least $m$ such plaquettes, for $V=-h\sum_eX_e$ on the lattice with $L=8$.}
+\label{fig:clusters}
+\end{figure}
+
+\subsection{The channel that removes loops}\label{sub:numclean}
+The last test concerns the eight layers of \cref{lem:channel}. We take $L=48$ and apply $X_e$ to every edge independently with probability $p$. The result is a random set of closed flux loops. In the program the cuts of the tilings are multiples of an even number $A$, or these numbers plus $A/2$. In each layer all flux components that lie in one box of the tiling are removed. \Cref{fig:cleaning} shows the density of the remaining flux after the eight layers. It decays quickly in $A$. The program also confirms that no component remains if it fits into a box with at most $A/2$ vertices on each side. For $p=0.01$ the density falls from $0.039$ to $0.0052$, $0.00039$ and $0.000024$ for $A=4$, $6$ and $8$. For $p=0.03$ it falls from $0.11$ to $0.046$ for $A=4$ and to $0.00028$ for $A=12$, and in our samples nothing remains for $A=16$. \Cref{fig:layers} shows the density after each of the eight layers. For small boxes one layer removes only a part of the flux, because many components are cut by its tiling, and later layers with shifted tilings remove most of these.
+
+\begin{figure}[t]
+\centering
+\input{figs/num_cleaning}
+\caption{The density of the plaquettes with flux after the eight layers of the channel, for flux loops made by independent flips with probability $p$ and $L=48$. The value at $A=0$ is the density before the first layer. Points with density $0$ in all samples are omitted.}
+\label{fig:cleaning}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{figs/num_layers}
+\caption{The density of the plaquettes with flux after each layer of the channel, for the same flux loops as in \cref{fig:cleaning}. Points with density $0$ in all samples are omitted.}
+\label{fig:layers}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.6em]
+\item \textbf{Up to the critical temperature.} For $V=0$ the flux loops form a classical gas with a phase transition at a temperature $T_c$, which is known from the duality with the Ising model. Let $\beta>1/T_c$ be fixed. Is $\rho_\beta$ long-range entangled for all sufficiently weak $V$? Our proof stops at \cref{lem:extraction}. It counts the pieces with the factor $K^{\abs{\mathcal Q}}$, and this needs a small weight $\lambda$ for every single block. Near $T_c$ the loops are rare only on a scale that diverges, so a block argument on this scale would be needed.
+
+\item \textbf{One thermal phase.} Are there channels of light cone $O(\log L)$ that map $\rho_\beta(H_0)$ close to $\rho_\beta(H_0+V)$ and back, with one $\eps_0$ for all $\beta\ge\beta_0$? For stabilizer codes without point excitations this is proved in \cite{YLKR}, where the case of the three-dimensional codes is left open. H\"older's inequality gives upper bounds for probabilities. It gives no expansion of $\ln\Tr e^{-\beta H}$ and no decay of correlations, and the constructions of such channels start from these.
+
+\item \textbf{One equilibrium state.} Consider $H_0+V$ on the infinite lattice $\Z^3$ with $\beta\ge\beta_0$. Is there exactly one KMS state on the algebra of the local observables? \Cref{thm:peierls} excludes infinite excited clusters in limits of the states $\rho_\beta$. To compare two arbitrary KMS states one needs a bound for differences of expectation values, and frozen partition functions do not provide it.
+
+\item \textbf{Other emergent fermions.} Let $H_0$ be a commuting Hamiltonian in three dimensions that has a fermion among its point excitations and is not a stabilizer code, for example a model built from a premodular category as in \cite{WW}. Is the long-range entanglement of its thermal states stable? The proof of \cref{prop:static} conjugates $V$ by a Pauli operator that creates a given configuration, and every term of $V$ is multiplied by a sign. For other models the operators that create excitations are not unitary, and the terms of $V$ do not keep their form.
+
+\item \textbf{Memory at very low temperature.} Does part (a) of \cref{thm:memory} hold for all $\beta_0\le\beta\le e^{cL}$? For $\beta$ much larger than this the splitting of the ground state energy can prefer one of the eight sectors. We lose a factor $e^{\beta J_*}$ when we remove the term at $v_0$. In \cref{prop:static} the $n$-th root turns it into a constant, but in \cref{lem:extraction2} the operator $\Theta_\tau$ occurs in one slab only, and the loss has to be compensated by the factor $e^{-cL}$.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs for \cref{sec:numerics} use \texttt{numpy} and \texttt{scipy}. They are kept with their output and with the source of the paper at \url{https://github.com/yspennstate/fermionic-toric-code-stability}. A description of Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain \cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in \cite{MathBrainPaper}, and they work inside the Brain framework \cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Opus 5.6 (Anthropic), working through Math Brain \cite{MathBrainRepo,MathBrainPaper} and inside the Brain framework \cite{BrainFramework}, formulated and proved the statements and wrote the programs, the figures and the text of this paper under the direction of the author. The removal of small flux loops by a channel is taken from \cite{ZCRKE}, the use of shifted tilings from \cite{Qian} (whose proof was written by an AI system), and the argument with three strings from \cite{LLY,LW}. The author set the research direction. The author takes full responsibility for the content.
+
+\begingroup\linespread{1.15}\selectfont
+\begin{thebibliography}{99}
+\bibitem{BLMT} A. Bakshi, A. Liu, A. Moitra and E. Tang, \emph{High-temperature Gibbs states are unentangled and efficiently preparable}, 2024 IEEE 65th Annual Symposium on Foundations of Computer Science (FOCS), 1027--1036, \href{https://arxiv.org/abs/2403.16850}{arXiv:2403.16850}.
+\bibitem{Berezin} F. A. Berezin, \emph{Covariant and contravariant symbols of operators}, Math. USSR-Izv. 6 (1972), 1117--1151.
+\bibitem{BKU} C. Borgs, R. Koteck\'y and D. Ueltschi, \emph{Low temperature phase diagrams for quantum perturbations of classical spin systems}, Comm. Math. Phys. 181 (1996), 409--446.
+\bibitem{CK} Y.-A. Chen and A. Kapustin, \emph{Bosonization in three spatial dimensions and a 2-form gauge theory}, Phys. Rev. B 100 (2019), 245127, \href{https://arxiv.org/abs/1807.07081}{arXiv:1807.07081}.
+\bibitem{DFF} N. Datta, R. Fern\'andez and J. Fr\"ohlich, \emph{Low-temperature phase diagrams of quantum lattice systems. I. Stability for quantum perturbations of classical systems with finitely-many ground states}, J. Stat. Phys. 84 (1996), 455--534.
+\bibitem{DKLP} E. Dennis, A. Kitaev, A. Landahl and J. Preskill, \emph{Topological quantum memory}, J. Math. Phys. 43 (2002), 4452--4505.
+\bibitem{DLV} W. De Roeck, A. Lucas and N. Vandenbosch, \emph{Robust thermal topological order in sound quantum codes}, \href{https://arxiv.org/abs/2612.17064}{arXiv:2612.17064} (2026).
+\bibitem{GKZ} D. Gamarnik, B. T. Kiani and A. Zlokapa, \emph{Slow mixing of quantum Gibbs samplers}, \href{https://arxiv.org/abs/2411.04300}{arXiv:2411.04300} (2024).
+\bibitem{Ginibre} J. Ginibre, \emph{Existence of phase transitions for quantum lattice systems}, Comm. Math. Phys. 14 (1969), 205--234.
+\bibitem{Hastings} M. B. Hastings, \emph{Topological order at nonzero temperature}, Phys. Rev. Lett. 107 (2011), 210501, \href{https://arxiv.org/abs/1106.6026}{arXiv:1106.6026}.
+\bibitem{Kitaev} A. Yu. Kitaev, \emph{Fault-tolerant quantum computation by anyons}, Ann. Physics 303 (2003), 2--30.
+\bibitem{LW} M. Levin and X.-G. Wen, \emph{Fermions, strings, and gauge fields in lattice spin models}, Phys. Rev. B 67 (2003), 245316.
+\bibitem{LLY} Z. Li, D. Lee and B. Yoshida, \emph{How much entanglement is needed for topological codes and mixed states with anomalous symmetry?}, Phys. Rev. X 15 (2025), 021090, \href{https://arxiv.org/abs/2405.07970}{arXiv:2405.07970}.
+\bibitem{LMF} J. Liu, D. Ma and J. Fang, \emph{Robust quantum memory in thermal equilibrium}, \href{https://arxiv.org/abs/2611.36879}{arXiv:2611.36879} (2026).
+\bibitem{Qian} Q. Qian, \emph{Solution: Unconditional low-temperature stability of thermal long-range entanglement in the 3D fermionic toric code}, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/3123}, 18 December 2026.
+\bibitem{RGK} T. Rakovszky, S. Gopalakrishnan and C. von Keyserlingk, \emph{Dressed higher-form symmetries in mixed state quantum matter}, \href{https://arxiv.org/abs/2611.19442}{arXiv:2611.19442} (2026).
+\bibitem{RPBK} T. Rakovszky, B. Placke, N. P. Breuckmann and V. Khemani, \emph{Bottlenecks in quantum channels and finite temperature phases of matter}, Phys. Rev. Lett. 137 (2026), 050402, \href{https://arxiv.org/abs/2412.09598}{arXiv:2412.09598}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{Thorngren} R. Thorngren, \emph{Perturbatively stable self-correcting classical memory from gauge averaging}, \href{https://arxiv.org/abs/2607.20605}{arXiv:2607.20605} (2026).
+\bibitem{WW} K. Walker and Z. Wang, \emph{$(3+1)$-TQFTs and topological insulators}, Front. Phys. 7 (2012), 150--159, \href{https://arxiv.org/abs/1104.2632}{arXiv:1104.2632}.
+\bibitem{XCW} G. Xun, W. Cao and H. Watanabe, \emph{Local-channel stability of classical $\mathbb Z_2$ lattice gauge models}, \href{https://arxiv.org/abs/2610.27939}{arXiv:2610.27939} (2026).
+\bibitem{YLKR} C. Yin, Y. Li, V. Khemani and T. Rakovszky, \emph{Provably stable quantum thermal phases of matter}, \href{https://arxiv.org/abs/2612.17294}{arXiv:2612.17294} (2026).
+\bibitem{ZCRKE} S.-T. Zhou, M. Cheng, T. Rakovszky, C. von Keyserlingk and T. D. Ellison, \emph{Finite-temperature quantum topological order in three dimensions}, Phys. Rev. Lett. 135 (2025), 040402, \href{https://arxiv.org/abs/2503.02928}{arXiv:2503.02928}.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section*{Table of notation}
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Sections & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\mathcal E$, $L$ & edges of the cubic lattice, side of the lattice & \hyperref[sec:intro]{\ref*{sec:intro}} to \hyperref[sec:numerics]{\ref*{sec:numerics}} & \hyperref[nt:edges]{p.~\pageref*{nt:edges}}\\
+$F(e)$, $S_e$ & edges with $X$ in $S_e$, string operator on the edge $e$ & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:codes]{\ref*{sec:codes}}, \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:Se]{p.~\pageref*{nt:Se}}\\
+$A_v$, $B_p$ & star at the vertex $v$, plaquette operator & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:codes]{\ref*{sec:codes}} to \hyperref[sec:numerics]{\ref*{sec:numerics}} & \hyperref[nt:AB]{p.~\pageref*{nt:AB}}\\
+$H_0$, $J_v$, $J_p$ & unperturbed Hamiltonian, couplings & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:frozen]{\ref*{sec:frozen}} & \hyperref[nt:H0]{p.~\pageref*{nt:H0}}\\
+$V$, $v_P$, $\varepsilon(V)$, $r$ & perturbation, its coefficients, strength and range & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:V]{p.~\pageref*{nt:V}}\\
+$H$, $\beta$, $\rho_\beta$, $\rho_\infty$ & perturbed Hamiltonian, inverse temperature, thermal state, its limit at temperature zero & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:peierls]{\ref*{sec:peierls}} to \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:model]{\ref*{sub:model}} & \hyperref[nt:rho]{p.~\pageref*{nt:rho}}\\
+$v_0$, $J_*$ & vertex with the smallest coupling, $J_{v_0}$ & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:codes]{\ref*{sec:codes}}, \hyperref[sec:peierls]{\ref*{sec:peierls}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:Jstar]{p.~\pageref*{nt:Jstar}}, \hyperref[nt:vzero]{p.~\pageref*{nt:vzero}}\\
+$B^{+k}$, $\mathcal E(B)$ & vertices at distance at most $k$ from the box $B$, edges with both ends in $B$ & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:codes]{\ref*{sec:codes}}, \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:cleaning]{\ref*{sec:cleaning}} to \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:patches]{\ref*{sub:patches}} & \hyperref[nt:box]{p.~\pageref*{nt:box}}\\
+$\supp$, $\Tr$, $\re$ & support, trace, real part & \hyperref[sub:model]{\ref*{sub:model}}, \hyperref[sec:frozen]{\ref*{sec:frozen}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:V]{p.~\pageref*{nt:V}}\\
+$\SR_\ell$, $U$, $\Omega$, $\Omega_e$ & states of light cone $\ell$, the unitary operator, the product vector and its factors that define them & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:cleaning]{\ref*{sec:cleaning}}, \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sub:states]{\ref*{sub:states}} & \hyperref[nt:SR]{p.~\pageref*{nt:SR}}\\
+$\beta_0$, $\varepsilon_0$, $c_1$, $r_1$ & constants of \cref{thm:main}, range of the generator & \hyperref[sub:results]{\ref*{sub:results}}, \hyperref[sec:peierls]{\ref*{sec:peierls}}, \hyperref[sub:proofmain]{\ref*{sub:proofmain}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:beta0]{p.~\pageref*{nt:beta0}}\\
+$S_\gamma$ & product of the $S_e$ along the path $\gamma$ & \hyperref[sec:codes]{\ref*{sec:codes}}, \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:strings]{\ref*{sub:strings}} & \hyperref[nt:Sgamma]{p.~\pageref*{nt:Sgamma}}\\
+$g_v$ & Majorana operators at the vertices & \hyperref[sub:relations]{\ref*{sub:relations}} & \hyperref[nt:majorana]{p.~\pageref*{nt:majorana}}\\
+$\Sc$ & all checks except $A_{v_0}$ & \hyperref[sec:codes]{\ref*{sec:codes}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:S]{p.~\pageref*{nt:S}}\\
+$c$, $\Pi_c$ & configuration of excitations, its projection & \hyperref[sec:codes]{\ref*{sec:codes}} to \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:corrected]{\ref*{sub:corrected}}, \hyperref[sub:partbt]{\ref*{sub:partbt}} & \hyperref[nt:c]{p.~\pageref*{nt:c}}\\
+$\partial P$ & checks that anticommute with the Pauli operator $P$ & \hyperref[sec:codes]{\ref*{sec:codes}} to \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:dP]{p.~\pageref*{nt:dP}}\\
+$\wind(c)$ & winding of a closed configuration & \hyperref[sec:codes]{\ref*{sec:codes}}, \hyperref[sec:pieces]{\ref*{sec:pieces}}, \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sub:configurations]{\ref*{sub:configurations}} & \hyperref[nt:wind]{p.~\pageref*{nt:wind}}\\
+$w$, $\ell_L$ & smallest side of a cell, number of cells in each direction & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:w]{p.~\pageref*{nt:w}}\\
+$q$, $g$ & bound for the number of checks of a cell, constant in \eqref{eq:g} & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\\
+$H_0'$ & $H_0$ without the term at $v_0$ & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:H0p]{p.~\pageref*{nt:H0p}}\\
+$R$, $V_R$, $K_R$ & set of frozen cells, terms of $V$ that do not touch $R$, $H_0'+V_R$ & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:static]{\ref*{sec:static}} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$E(c)$, $a(c)$ & energy of $c$, number of excited cells & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\
+$\Pi_R^c$, $Z_R(c)$ & projection on $c$ in $R$, frozen partition function & \hyperref[sec:frozen]{\ref*{sec:frozen}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:ZR]{p.~\pageref*{nt:ZR}}\\
+$h$, $c(t)$, $w(h)$ & history, configuration at the time $t$, weight & \hyperref[sec:pieces]{\ref*{sec:pieces}}, \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:history]{p.~\pageref*{nt:history}}\\
+$T_0$, $n$, $T$ & bound for the inverse temperature, number and length of the slabs & \hyperref[sec:pieces]{\ref*{sec:pieces}} to \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:slabs]{p.~\pageref*{nt:slabs}}\\
+$(b,k)$, $Y$, $P_Y$, $c_Y$ & block, piece, its operator and its configuration & \hyperref[sec:pieces]{\ref*{sec:pieces}}, \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:extraction]{\ref*{sub:extraction}} & \hyperref[nt:piece]{p.~\pageref*{nt:piece}}\\
+$F$, $\lambda$ & best constant in the main estimate, weight of a block & \hyperref[sec:pieces]{\ref*{sec:pieces}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$\mathcal Q$, $\lvert\mathcal Q\rvert$ & set of extracted pieces, number of its blocks & \hyperref[sec:pieces]{\ref*{sec:pieces}}, \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:Q]{p.~\pageref*{nt:Q}}\\
+$\mathcal T$ & blocks of $\mathcal Q$ that are touched by an operator & \hyperref[sec:pieces]{\ref*{sec:pieces}} & \hyperref[nt:calT]{p.~\pageref*{nt:calT}}\\
+$H_k^{\rm out}$, $\mathcal O_k$ & Hamiltonian outside the frozen cells, slab operator & \hyperref[sec:pieces]{\ref*{sec:pieces}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:Ok]{p.~\pageref*{nt:Ok}}\\
+$K$ & constant $80e$ in the count of connected sets of blocks & \hyperref[sec:pieces]{\ref*{sec:pieces}} to \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\
+$\mathfrak A$, $\Pi^{\mathfrak A}$ & event that $b$ lies in an excited cluster of at least $m$ cells, its projection & \hyperref[sec:peierls]{\ref*{sec:peierls}} & \hyperref[nt:event]{p.~\pageref*{nt:event}}\\
+$\sigma(P)$ & sign in $M^*PM=\sigma(P)P$ & \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}\\
+$B(Y)$ & box of the cells of a piece that is not large & \hyperref[sec:static]{\ref*{sec:static}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:BY]{p.~\pageref*{nt:BY}}\\
+$C_*$ & constant $2\exp(2\beta_0J_*)$ in the bound for large clusters & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:cleaning]{\ref*{sec:cleaning}}, \hyperref[sec:flat]{\ref*{sec:flat}} & \hyperref[nt:Cstar]{p.~\pageref*{nt:Cstar}}\\
+$\Flat$, $\Clean_u$ & projection on zero flux, channel that removes small loops & \hyperref[sec:cleaning]{\ref*{sec:cleaning}}, \hyperref[sec:flat]{\ref*{sec:flat}} & \hyperref[nt:Pflat]{p.~\pageref*{nt:Pflat}}\\
+$\Pi^C_x$, $W_C$ & projection for the removable components $x$ in the box $C$, unitary operator that removes them & \hyperref[sub:fluxcomponents]{\ref*{sub:fluxcomponents}} & \hyperref[nt:ancilla]{p.~\pageref*{nt:ancilla}}\\
+$\Good$ & projection on zero flux in one patch & \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sub:patches]{\ref*{sub:patches}} & \hyperref[nt:Good]{p.~\pageref*{nt:Good}}\\
+$\gamma_i$, $\gamma_{ij}$, $a_i$, $\mathcal B_i$ & paths, their ends, edges near the ends & \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:paths]{p.~\pageref*{nt:paths}}\\
+$M_\gamma$, $\phi_{ij}$ & $U^*S_\gamma U$, vector of a single string & \hyperref[sec:flat]{\ref*{sec:flat}}, \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:phi]{p.~\pageref*{nt:phi}}\\
+$\psi$, $\delta$ & $U\Omega$, distance of $\psi$ from the range of $\Good$ & \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:dkap]{p.~\pageref*{nt:dkap}}\\
+$\Pi_{\mathcal E'}$ & projection on the vectors with the factor $\Omega_e$ for all $e\in\mathcal E'$ & \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:Ngamma]{p.~\pageref*{nt:Ngamma}}\\
+$\kappa$, $\kappa'$ & bounds for distances of vectors, $16\delta+\sqrt{32\delta}$, $\kappa+3\delta$ & \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\\
+$\alpha_i$, $u_i$ & product vectors near the end $a_i$, unitary operators that create them & \hyperref[sub:patch]{\ref*{sub:patch}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$W_i$, $\lambda_i$ & closed string along the line $\lambda_i$ around the torus & \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$m_i(c)$, $u_0$ & correction of the sign of $W_i$, bound for the flux components of a good configuration & \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:mi]{p.~\pageref*{nt:mi}}\\
+$\Pi^{\mathrm g}$, $\Pi^{1}$ & projections on configurations whose flux components are in small boxes & \hyperref[sub:corrected]{\ref*{sub:corrected}}, \hyperref[sub:partbt]{\ref*{sub:partbt}} & \hyperref[nt:good1]{p.~\pageref*{nt:good1}}, \hyperref[nt:Pgood]{p.~\pageref*{nt:Pgood}}\\
+$\Theta_\tau$, $\rho^\tau$ & projection on the corrected signs $\tau$, state in the sector $\tau$ & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:memory]{\ref*{sec:memory}} & \hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}, \hyperref[nt:rhotau]{p.~\pageref*{nt:rhotau}}\\
+$\mathcal L$, $h_x$, $L_j$, $\nu$ & generator of the dynamics, its terms, sum of their norms & \hyperref[sec:intro]{\ref*{sec:intro}}, \hyperref[sec:memory]{\ref*{sec:memory}}, \hyperref[sub:results]{\ref*{sub:results}} & \hyperref[nt:Lind]{p.~\pageref*{nt:Lind}}\\
+\end{longtable}
+}
+
+\end{document}

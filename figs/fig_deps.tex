@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ s/.style={draw=black!55,rounded corners=2pt,inner sep=4pt,fill=black!3},t/.style={draw=blue!60!black,thick,rounded corners=2pt,inner sep=5pt,fill=blue!7}]
+\node[s] (syn) at (0,5.6) {\cref{lem:syndromes}};
+\node[s] (gen) at (0,4.2) {\cref{lem:generation}};
+\node[s] (ber) at (0,2.8) {\cref{lem:berezin}};
+\node[s] (str) at (0,0) {\cref{lem:strings}};
+\node[s] (pie) at (3.7,5.6) {\cref{lem:pieces}};
+\node[s] (sig) at (3.7,4.2) {\cref{lem:sign}};
+\node[s] (ext) at (3.7,2.8) {\cref{lem:extraction}};
+\node[s] (cha) at (3.7,1.4) {\cref{lem:channel}};
+\node[s] (pat) at (3.7,0) {\cref{prop:patch}};
+\node[s] (sta) at (7.7,4.2) {\cref{prop:static}};
+\node[s] (ex2) at (7.7,5.6) {\cref{lem:extraction2}};
+\node[s] (cle) at (7.7,1.4) {\cref{lem:cleanthermal}};
+\node[s] (fla) at (7.7,0) {\cref{prop:flat}};
+\node[t] (mem) at (11.6,5.6) {\cref{thm:memory}};
+\node[t] (pei) at (11.6,2.8) {\cref{thm:peierls}};
+\node[t] (mai) at (11.6,0) {\cref{thm:main}};
+\begin{scope}[-{Stealth[length=5pt]},black!70]
+\draw (syn)--(pie); \draw (gen)--(sig); \draw (ber)--(ext); \draw (str)--(pat); \draw (pie)--(sig);
+\draw (pie.south east)--(sta.north west); \draw (sig)--(sta); \draw (ext.north east)--(sta.south west);
+\draw (sta)--(ex2); \draw (ex2)--(mem); \draw (sta.south east)--(pei.north west); \draw (cle.north)--(mem.south west);
+\draw (pei.south west)--(cle.north east); \draw (cha)--(cle); \draw (cle.south east)--(mai.north west);
+\draw (pat)--(fla); \draw (fla)--(mai);
+\end{scope}
+\end{tikzpicture}

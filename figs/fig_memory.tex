@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.78]
+\fill[blue!20] (3.2,1.0)--(4.0,0.6)--(11.0,0.8)--(11.6,1.6)--(10.4,2.1)--(4.4,1.9)--cycle;
+\foreach \x/\y in {1.0/0.8,1.9/2.6,5.4/3.4,8.2/3.2,12.6/2.7,12.3/0.5,0.9/3.6}{\fill[orange!45] (\x,\y) rectangle (\x+0.6,\y+0.5);}
+\draw (0,0) rectangle (14,4.4);
+\draw[line width=1.6pt] (0,0)--(14,0) (0,2.2)--(14,2.2);
+\draw[line width=1.6pt] (0,4.4)--(14,4.4);
+\node[right,font=\small] at (14.1,0) {$\Theta_{\tau'}$};
+\node[right,font=\small] at (14.1,2.2) {$\Theta_{\tau}$};
+\node[right,font=\small] at (14.1,4.4) {$\Theta_{\tau'}$};
+\node[left,font=\small] at (-0.1,0) {$0$};
+\node[left,font=\small] at (-0.1,2.2) {$\beta/2$};
+\node[left,font=\small] at (-0.1,4.4) {$\beta$};
+\node[font=\small] at (7.4,1.35) {at least $\ell_L/8$ blocks};
+\draw[<->] (0,-0.5)--(14,-0.5) node[midway,below,font=\small] {$L$};
+\end{tikzpicture}

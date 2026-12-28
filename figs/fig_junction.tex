@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.72]
+\foreach \p in {(0,0),(4,0),(0,4),(-4,0)}{\fill[gray!30] \p circle (0.95);}
+\draw[line width=1.6pt] (0,0)--(4,0) node[midway,below,font=\small] {$\gamma_1$};
+\draw[line width=1.6pt] (0,0)--(0,4) node[midway,right,font=\small] {$\gamma_2$};
+\draw[line width=1.6pt] (0,0)--(-4,0) node[midway,below,font=\small] {$\gamma_3$};
+\draw[blue!75!black,line width=1.3pt,dashed] (4,0)--(4,4)--(0,4);
+\draw[blue!75!black,line width=1.3pt,dashed] (0,4)--(-4,4)--(-4,0);
+\draw[red!75!black,line width=1.3pt,dash dot] (4,0)--(4,-4)--(-4,-4)--(-4,0);
+\foreach \p in {(0,0),(4,0),(0,4),(-4,0)}{\fill \p circle (3pt);}
+\node[font=\small,below left] at (0,0) {$a_0$};
+\node[font=\small,right] at (4.1,0.1) {$a_1$};
+\node[font=\small,above] at (0,4.1) {$a_2$};
+\node[font=\small,left] at (-4.1,0.1) {$a_3$};
+\node[font=\small] at (3.2,3.4) {$\gamma_{12}$};
+\node[font=\small] at (-3.2,3.4) {$\gamma_{23}$};
+\node[font=\small] at (0,-3.5) {$\gamma_{13}$};
+\draw[<->] (5.6,0)--(5.6,4) node[midway,right,font=\small] {$D=2k+2$};
+\end{tikzpicture}

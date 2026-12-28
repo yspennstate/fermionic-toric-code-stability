@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x={(1.7cm,0cm)},y={(0.75cm,0.55cm)},z={(0cm,1.7cm)}]
+\begin{scope}
+\fill[red!12] (0,0,0)--(0,1,0)--(0,1,1)--(0,0,1)--cycle;
+\fill[red!12] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+\draw[gray!70,dashed] (0,1,0)--(1,1,0) (0,1,0)--(0,0,0) (0,1,0)--(0,1,1);
+\draw[thick] (0,0,0)--(1,0,0)--(1,1,0)--(1,1,1)--(0,1,1)--(0,0,1)--cycle;
+\draw[thick] (0,0,1)--(1,0,1)--(1,1,1) (1,0,0)--(1,0,1);
+\draw[red!80!black,line width=1.6pt] (-0.75,0.5,0.5)--(0.5,0.5,0.5)--(0.5,0.5,1.7);
+\fill[red!80!black] (0,0.5,0.5) circle (2.6pt) (0.5,0.5,1) circle (2.6pt);
+\node[font=\small] at (0.5,0,-0.45) {unit cube $q$};
+\end{scope}
+\begin{scope}[shift={(3.6,0,0)}]
+\foreach \a in {0,1}{\fill[blue!9,opacity=0.8] (\a,0,-0.1)--(\a,2.4,-0.1)--(\a,2.4,1.5)--(\a,0,1.5)--cycle;
+\draw[blue!50!black] (\a,0,-0.1)--(\a,2.4,-0.1)--(\a,2.4,1.5)--(\a,0,1.5)--cycle;}
+\draw[red!80!black,line width=1.6pt] (-0.6,0.6,0.1)--(1.6,0.6,0.1)--(1.6,0.6,0.8)--(-0.6,0.6,0.8)--cycle;
+\foreach \a in {0,1}{\foreach \c in {0.1,0.8}{\fill[red!80!black] (\a,0.6,\c) circle (2.6pt);}}
+\draw[orange!90!black,line width=1.6pt] (-0.6,1.7,0.75)--(2.1,1.7,0.75) (-0.6,1.7,1.25)--(2.1,1.7,1.25);
+\foreach \a in {0,1}{\foreach \c in {0.75,1.25}{\fill[orange!90!black] (\a,1.7,\c) circle (2.6pt);}}
+\node[font=\small,anchor=north] at (0,0,-0.2) {$x_i=a$};
+\node[font=\small,anchor=north] at (1.05,0,-0.2) {$x_i=a+1$};
+\end{scope}
+\end{tikzpicture}

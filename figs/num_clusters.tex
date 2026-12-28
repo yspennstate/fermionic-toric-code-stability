@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.72\textwidth,height=0.42\textwidth,ymode=log,xlabel={$m$},ylabel={probability},legend pos=outer north east,tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,fill=none},legend cell align=left]
+\addplot[blue!75!black,mark=*,mark size=1.6pt,thick] coordinates {(4,0.010335) (6,0.000958659) (8,0.000552409) (10,8.75651e-05) (12,4.03646e-05)};
+\addlegendentry{$h=0.2$, $\beta=2.5$}
+\addplot[blue!75!black,mark=square*,mark size=1.6pt,thick] coordinates {(4,0.0109255) (6,0.00139486) (8,0.000739583) (10,0.000127604) (12,5.11068e-05) (14,1.20443e-05)};
+\addlegendentry{$h=0.2$, $\beta=4$}
+\addplot[blue!75!black,mark=triangle*,mark size=1.6pt,thick] coordinates {(4,0.0101292) (6,0.000895508) (8,0.000533203) (10,7.09635e-05) (12,3.51562e-05)};
+\addlegendentry{$h=0.2$, $\beta=8$}
+\addplot[red!80!black,mark=*,mark size=1.6pt,thick] coordinates {(4,0.0458161) (6,0.01693) (8,0.0119349) (10,0.00588021) (12,0.00386198) (14,0.00223503) (16,0.00135775) (18,0.000784831) (20,0.000468424) (22,0.000308919) (24,0.000208659) (26,0.000130534) (28,7.12891e-05) (30,5.30599e-05) (32,4.32943e-05) (34,2.24609e-05)};
+\addlegendentry{$h=0.4$, $\beta=2.5$}
+\addplot[red!80!black,mark=square*,mark size=1.6pt,thick] coordinates {(4,0.0455599) (6,0.0163307) (8,0.0114782) (10,0.00552376) (12,0.00350228) (14,0.00193587) (16,0.00115658) (18,0.000643555) (20,0.000400391) (22,0.000227865) (24,0.000138346) (26,6.80339e-05) (28,2.99479e-05)};
+\addlegendentry{$h=0.4$, $\beta=4$}
+\addplot[red!80!black,mark=triangle*,mark size=1.6pt,thick] coordinates {(4,0.0437012) (6,0.0150514) (8,0.0105846) (10,0.00485417) (12,0.00300195) (14,0.00162305) (16,0.000973633) (18,0.000572591) (20,0.000326497) (22,0.000183268) (24,9.01693e-05) (26,5.89193e-05) (32,1.5625e-05)};
+\addlegendentry{$h=0.4$, $\beta=8$}
+\end{axis}
+\end{tikzpicture}

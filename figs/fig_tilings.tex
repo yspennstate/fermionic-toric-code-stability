@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.42]
+\fill[blue!10] (6,2) rectangle (14,10);
+\draw[gray!35] (0,0) grid (20,12);
+\foreach \x in {2,10,18}{\draw[thick] (\x,0)--(\x,12);}
+\foreach \y in {6}{\draw[thick] (0,\y)--(20,\y);}
+\foreach \x in {6,14}{\draw[thick,dashed,blue!75!black] (\x,0)--(\x,12);}
+\foreach \y in {2,10}{\draw[thick,dashed,blue!75!black] (0,\y)--(20,\y);}
+\draw[red!80!black,line width=2pt] (9,5)--(11,5)--(11,6)--(12,6)--(12,8)--(10,8)--(10,7)--(9,7)--cycle;
+\draw[thick] (8,4) rectangle (13,9);
+\node[font=\small,fill=white,inner sep=1pt] at (12.2,4.7) {$B_0$};
+\draw[<->] (6,-0.7)--(10,-0.7) node[midway,below,font=\small] {$\ge2u$};
+\draw[<->] (6,12.6)--(14,12.6) node[midway,above,font=\small] {between $4u$ and $8u$};
+\end{tikzpicture}

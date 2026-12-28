@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\foreach \y/\a/\b in {0/2/6,1/2/7,2/3/8,3/3/8,4/4/8}{\fill[blue!12] (\a,\y) rectangle (\b,\y+1);}
+\foreach \y/\a/\b in {1/3/5,2/4/6,3/5/7}{\fill[blue!45] (\a,\y) rectangle (\b,\y+1);}
+\foreach \y in {0,...,5}{\draw[gray!70] (0,\y)--(9,\y);}
+\draw (0,0) rectangle (9,5);
+\foreach \y/\k in {0/1,1/2,2/3,3/4,4/5}{\node[left,font=\small] at (0,\y+0.5) {$\mathcal O_{\k}$};}
+\node[font=\small] at (4.5,-0.65) {$\operatorname{Tr}(\mathcal O_5\cdots\mathcal O_1)$};
+\end{scope}
+\node[font=\large] at (10.3,2.5) {$\le$};
+\begin{scope}[xshift=11.6cm]
+\foreach \y in {0,...,4}{\fill[blue!12] (1,\y) rectangle (3.5,\y+1);\fill[blue!45] (1.5,\y) rectangle (2.5,\y+1);}
+\foreach \y in {0,...,5}{\draw[gray!70] (0,\y)--(4.2,\y);}
+\draw (0,0) rectangle (4.2,5);
+\node[font=\small] at (2.1,-0.65) {$\norm{\mathcal O_2}_5$};
+\end{scope}
+\node at (16.5,2.5) {$\cdot$};
+\begin{scope}[xshift=17.2cm]
+\foreach \y in {0,...,4}{\fill[blue!12] (1.2,\y) rectangle (3.7,\y+1);\fill[blue!45] (1.7,\y) rectangle (2.7,\y+1);}
+\foreach \y in {0,...,5}{\draw[gray!70] (0,\y)--(4.2,\y);}
+\draw (0,0) rectangle (4.2,5);
+\node[font=\small] at (2.1,-0.65) {$\norm{\mathcal O_3}_5$};
+\end{scope}
+\node at (22.2,2.5) {$\cdots$};
+\end{tikzpicture}

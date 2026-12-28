@@ -1,0 +1,60 @@
+{
+ "bosonic": {
+  "L": 5,
+  "commutation": true,
+  "squares": true,
+  "cubes": true,
+  "planes": true,
+  "stars": true,
+  "rank": 372,
+  "expected_rank": 372,
+  "three_strings_sign": 1,
+  "plaquettes_flipped_by_X": [
+   4
+  ],
+  "plaquette_weights": [
+   4
+  ]
+ },
+ "fermionic": {
+  "L": 5,
+  "commutation": true,
+  "squares": true,
+  "cubes": true,
+  "planes": true,
+  "stars": true,
+  "rank": 372,
+  "expected_rank": 372,
+  "three_strings_sign": -1,
+  "plaquettes_flipped_by_X": [
+   4
+  ],
+  "plaquette_weights": [
+   8,
+   10
+  ]
+ },
+ "local_generation": [
+  {
+   "side": 1,
+   "L": 7,
+   "edges": 12,
+   "commutant": 1,
+   "generated": 1
+  },
+  {
+   "side": 2,
+   "L": 7,
+   "edges": 54,
+   "commutant": 19,
+   "generated": 19
+  },
+  {
+   "side": 3,
+   "L": 7,
+   "edges": 144,
+   "commutant": 73,
+   "generated": 73
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.6]
+\foreach \x in {0,5,10,15}{\foreach \y in {0,4.6}{
+\fill[blue!10] (\x,\y) rectangle (\x+4.2,\y+3.9);
+\fill[blue!38] (\x+0.95,\y+0.85) rectangle (\x+3.25,\y+3.05);}}
+\foreach \x/\y in {0/0,5/0,10/0,15/0,0/4.6,5/4.6,10/4.6,15/4.6}{\node[font=\small] at (\x+2.1,\y+1.95) {$\Good_j$};}
+\draw (-0.5,-0.5) rectangle (19.7,9);
+\draw[<->] (0.95,-0.9)--(3.25,-0.9) node[midway,below,font=\small] {$4k+5$};
+\draw[<->] (5,-0.9)--(9.2,-0.9) node[midway,below,font=\small] {$6k+5$};
+\draw[<->] (-0.9,-0.5)--(-0.9,9) node[midway,left,font=\small] {$L$};
+\end{tikzpicture}
